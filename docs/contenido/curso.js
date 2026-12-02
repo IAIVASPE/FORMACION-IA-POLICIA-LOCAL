@@ -33,7 +33,15 @@ window.CURSO = {
   // Aviso que aparece en la portada y en todas las prácticas.
   avisoDatos: "**Cero datos personales reales.** Antes de pegar cualquier texto en la IA, cambia nombres, DNI, matrículas, direcciones y teléfonos por etiquetas, por ejemplo [PERSONA 1]. Todos los ejemplos del curso son ficticios.",
 
-  pie: "Material de uso formativo · datos de los ejemplos ficticios",
+  // Pie de página de todas las pantallas
+  pie: "Material de uso exclusivamente formativo. Prohibida su reproducción, distribución o uso fuera del curso sin autorización. Datos de los ejemplos ficticios.",
+
+  // Datos del aviso legal y de la política de privacidad (página legal.html)
+  legal: {
+    titular: "Profesorado del curso",   // quién tiene los derechos del contenido y responde del campus
+    anio: "2026",                       // año del © del pie
+    actualizado: "diciembre de 2026"    // fecha de la última revisión de los textos legales
+  },
 
   /* ---------- Módulos ----------
      Campos de cada módulo:

@@ -504,3 +504,19 @@ mark.sospecha:hover { background: #f9cfcb; }
 }
 .campo-dato { margin-top: 1rem; }
 .panel-tokenizar .texto-tokenizar { max-height: 24rem; }
+
+/* ==========================================================================
+   Pie con datos legales y página legal.html
+   ========================================================================== */
+.pie p, .pie-acceso p { margin: .25rem 0; }
+.pie-derechos { font-weight: 650; }
+.pie-uso { max-width: 46em; margin-left: auto !important; margin-right: auto !important; }
+.pie a, .pie-acceso a { color: var(--ambar-200); font-weight: 600; }
+.pie a:hover, .pie-acceso a:hover { color: var(--blanco); }
+.pie :focus-visible, .pie-acceso :focus-visible { outline-color: var(--ambar-500); box-shadow: none; }
+.pie-acceso { max-width: 40rem; line-height: 1.5; }
+.pagina-legal { padding-top: 1.5rem; padding-bottom: 3rem; max-width: 52rem; }
+.pagina-legal h2 { margin-top: 0; }
+.pagina-legal h3 { font-size: 1.05rem; margin-top: 1.4rem; }
+.pagina-legal section { scroll-margin-top: 1rem; }
+a.boton-cabecera { text-decoration: none; }

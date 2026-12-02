@@ -503,7 +503,11 @@
   function rellenarTextosFijos() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-titulo-campus]'), function (n) { n.textContent = C.titulo; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-subtitulo-campus]'), function (n) { n.textContent = C.subtitulo || ''; });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-pie]'), function (n) { n.textContent = C.pie || ''; });
+    // Pie: derechos, uso permitido y enlaces a aviso legal y privacidad (pie.js)
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pie]'), function (n) {
+      if (window.pintarPie) window.pintarPie(n, C);
+      else n.textContent = C.pie || '';
+    });
     document.title = C.titulo;
   }
 
