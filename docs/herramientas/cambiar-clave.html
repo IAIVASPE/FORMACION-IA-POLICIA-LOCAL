@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cambiar la contraseña del campus</title>
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/campus.css">
+</head>
+<body>
+  <main class="contenedor herramienta" id="principal">
+    <h1>Cambiar la contraseña del campus</h1>
+    <p>Esta página calcula el <strong>código (hash SHA-256)</strong> de una contraseña nueva. El cálculo se hace en tu navegador: no se envía nada a ningún sitio.</p>
+
+    <form id="form-clave" class="tarjeta" novalidate>
+      <label for="clave-1">Contraseña nueva</label>
+      <input id="clave-1" type="text" autocomplete="off" spellcheck="false" required>
+
+      <label for="clave-2">Repite la contraseña</label>
+      <input id="clave-2" type="text" autocomplete="off" spellcheck="false" required>
+
+      <p class="nota">Los espacios del principio y del final no cuentan. Usa al menos 8 caracteres.</p>
+      <p id="aviso-clave" class="mensaje-error" role="alert"></p>
+      <button type="submit" class="boton boton-principal">Calcular</button>
+    </form>
+
+    <section id="resultado" class="tarjeta" hidden aria-live="polite">
+      <h2>Qué tienes que cambiar</h2>
+      <ol class="pasos-lista">
+        <li>Abre el archivo <code>docs/contenido/curso.js</code> con el Bloc de notas.</li>
+        <li>Busca la línea que empieza por <code>hashContrasena:</code></li>
+        <li>Sustitúyela entera por esta línea:</li>
+      </ol>
+      <pre class="texto-copiable" id="linea-nueva"></pre>
+      <p><button type="button" class="boton" id="copiar-linea">Copiar la línea</button> <span id="copiado" class="copiado" aria-live="polite"></span></p>
+      <ol class="pasos-lista" start="4">
+        <li>Guarda el archivo y súbelo al repositorio.</li>
+        <li>Comunica la contraseña nueva a los alumnos por un canal privado.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="../assets/js/sha256.js"></script>
+  <script src="../assets/js/acceso.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var form = document.getElementById('form-clave');
+      var c1 = document.getElementById('clave-1');
+      var c2 = document.getElementById('clave-2');
+      var aviso = document.getElementById('aviso-clave');
+      var resultado = document.getElementById('resultado');
+      var linea = document.getElementById('linea-nueva');
+      var copiado = document.getElementById('copiado');
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        aviso.textContent = '';
+        var a = c1.value.trim(), b = c2.value.trim();
+        if (!a) { aviso.textContent = 'Escribe la contraseña nueva.'; c1.focus(); return; }
+        if (a !== b) { aviso.textContent = 'Las dos contraseñas no coinciden.'; c2.focus(); return; }
+        if (a.length < 8) { aviso.textContent = 'Aviso: tiene menos de 8 caracteres. Mejor una más larga.'; }
+        window.Acceso.calcularHash(a).then(function (hash) {
+          linea.textContent = '  hashContrasena: "' + hash + '",';
+          resultado.hidden = false;
+          resultado.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('copiar-linea').addEventListener('click', function () {
+        var texto = linea.textContent;
+        function hecho() { copiado.textContent = 'Copiado'; setTimeout(function () { copiado.textContent = ''; }, 2500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(texto).then(hecho, function () { copiarRespaldo(texto); hecho(); });
+        } else { copiarRespaldo(texto); hecho(); }
+      });
+
+      function copiarRespaldo(texto) {
+        var t = document.createElement('textarea');
+        t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (e) { /* nada */ }
+        document.body.removeChild(t);
+      }
+    })();
+  </script>
+</body>
+</html>

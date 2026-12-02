@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Campus de formación</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/campus.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <!-- Pantalla de entrada con contraseña -->
+  <div id="pantalla-acceso" class="pantalla-acceso" hidden>
+    <div class="tarjeta-acceso">
+      <img src="assets/img/logo.svg" alt="" width="72" height="72" class="logo-acceso">
+      <h1 data-titulo-campus>Campus de formación</h1>
+      <p class="subtitulo" data-subtitulo-campus></p>
+      <form id="form-acceso" novalidate>
+        <label for="campo-clave">Contraseña</label>
+        <div class="campo-con-boton">
+          <input id="campo-clave" name="clave" type="password" autocomplete="current-password" required aria-describedby="ayuda-acceso mensaje-acceso">
+          <button type="button" id="ver-clave" class="boton boton-secundario" aria-pressed="false" aria-controls="campo-clave">Mostrar</button>
+        </div>
+        <p id="ayuda-acceso" class="nota">Te la da el profesorado del curso.</p>
+        <p id="mensaje-acceso" class="mensaje-error" role="alert"></p>
+        <button type="submit" id="boton-entrar" class="boton boton-principal boton-ancho">Entrar</button>
+      </form>
+    </div>
+    <p class="pie-acceso" data-pie></p>
+  </div>
+
+  <!-- Campus (se muestra tras acertar la contraseña) -->
+  <div id="campus" hidden>
+    <header class="cabecera">
+      <div class="contenedor cabecera-interior">
+        <a href="#/" class="marca">
+          <img src="assets/img/logo.svg" alt="" width="40" height="40">
+          <span data-titulo-campus>Campus de formación</span>
+        </a>
+        <button type="button" id="boton-salir" class="boton boton-cabecera">Salir</button>
+      </div>
+    </header>
+    <main id="principal" class="contenedor" tabindex="-1"></main>
+    <footer class="pie">
+      <div class="contenedor" data-pie></div>
+    </footer>
+  </div>
+
+  <!-- Aviso si contenido/curso.js no se ha podido leer -->
+  <div id="error-contenido" class="contenedor error-contenido" hidden>
+    <h1>No se ha podido cargar el contenido</h1>
+    <p>El archivo <code>contenido/curso.js</code> tiene un error o no está en su sitio.</p>
+    <p>Si acabas de editarlo, revisa la última línea que cambiaste: casi siempre falta una coma o sobran unas comillas.</p>
+  </div>
+
+  <noscript>
+    <div class="contenedor error-contenido">
+      <h1>Hace falta JavaScript</h1>
+      <p>Este campus necesita JavaScript. Actívalo en tu navegador o prueba con otro (Chrome, Edge o Firefox).</p>
+    </div>
+  </noscript>
+
+  <script src="contenido/curso.js"></script>
+  <script src="assets/js/sha256.js"></script>
+  <script src="assets/js/acceso.js"></script>
+  <script src="assets/js/practicas.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
