@@ -1,21 +1,27 @@
 # Campus de formación · Guía para el profesorado
 
-Esta guía explica cómo cambiar el campus **sin saber programar**. Casi todo se hace editando un solo archivo con el Bloc de notas: `docs/contenido/curso.js`.
+Esta guía explica cómo cambiar el campus **sin saber programar**. Casi todo se hace copiando archivos en `docs/recursos` y editando un solo archivo con el Bloc de notas: `docs/contenido/curso.js`.
 
 ---
 
 ## 1. Cómo está organizado
 
+Cada módulo tiene dos apartados: **Temario** (el tema en Word y la presentación en PowerPoint) y **Prácticas**.
+
 ```
 docs/
-├── index.html                 ← la web (no hace falta tocarla)
-├── contenido/curso.js         ← TODO el contenido: módulos, material y prácticas
-├── recursos/modulo-N/…        ← archivos para descargar (PDF, TXT, CSV)
+├── index.html                       ← la web (no hace falta tocarla)
+├── contenido/curso.js               ← TODOS los textos: módulos, temario y prácticas
+├── recursos/
+│   ├── modulo-N/temario/            ← el tema (.docx) y la presentación (.pptx, sin notas)
+│   └── modulo-N/practicas/          ← las prácticas: cada una en su carpeta, con su HTML y sus archivos
+├── legal.html                       ← aviso legal y política de privacidad
 ├── herramientas/cambiar-clave.html  ← para cambiar la contraseña
-├── assets/                    ← diseño y funcionamiento (no hace falta tocarlo)
-├── robots.txt                 ← pide a los buscadores que no indexen la web
-└── LEEME_PROFESORES.md        ← esta guía
-revisar_campus.py              ← (fuera de docs) comprueba el campus antes de publicar
+├── assets/                          ← diseño y funcionamiento (no hace falta tocarlo)
+├── robots.txt
+└── LEEME_PROFESORES.md              ← esta guía
+REVISAR_CAMPUS.bat                   ← (fuera de docs) doble clic para comprobar el campus antes de publicar
+revisar_campus.py                    ← el programa que usa REVISAR_CAMPUS.bat
 ```
 
 ## 2. Cómo probar los cambios
@@ -23,12 +29,12 @@ revisar_campus.py              ← (fuera de docs) comprueba el campus antes de 
 - **Con doble clic:** abre `docs/index.html`. Funciona sin internet.
 - **Con un servidor local (opcional):** en una terminal, dentro de la carpeta del repositorio:
   ```
-  py -m http.server 8000 --directory docs
+  python -m http.server 8000 --directory docs
   ```
   y abre http://localhost:8000
-- **Antes de publicar**, ejecuta la revisión automática (ver apartado 12).
+- **Antes de publicar**, ejecuta la revisión automática (apartado 10).
 
-Si después de editar `curso.js` la web muestra «No se ha podido cargar el contenido», hay un error de escritura: casi siempre falta una coma o sobran unas comillas en la última línea que cambiaste. `revisar_campus.py` te dice en qué línea.
+Si después de editar `curso.js` la web muestra «No se ha podido cargar el contenido», hay un error de escritura: casi siempre falta una coma o sobran unas comillas en la última línea que cambiaste. `REVISAR_CAMPUS.bat` te dice en qué línea.
 
 ## 3. Reglas para editar `curso.js`
 
@@ -39,49 +45,102 @@ Si después de editar `curso.js` la web muestra «No se ha podido cargar el cont
 | Detrás de cada elemento va una coma, salvo en el último de una lista | `["uno", "dos", "tres"]` |
 | Negrita: dos asteriscos a cada lado | `"Esto es **importante**."` |
 | Separar párrafos dentro de un texto: `\n\n` | `"Primer párrafo.\n\nSegundo párrafo."` |
-| Un texto largo también puede ser una lista de párrafos | `texto: ["Párrafo 1.", "Párrafo 2."]` |
 | Los comentarios empiezan por `//` o van entre `/*` y `*/` y no se ven en la web | `// nota para el profesorado` |
 
 Consejo: antes de cambiar nada, **guarda una copia** de `curso.js` (por ejemplo, `curso-copia.js` fuera de la carpeta `docs`).
 
-## 4. Cambiar la contraseña
+## 4. Contraseña, correo y textos legales
+
+**Contraseña**
 
 1. Abre con doble clic `docs/herramientas/cambiar-clave.html`.
 2. Escribe la contraseña nueva dos veces y pulsa «Calcular».
 3. Copia la línea que te da y sustitúyela en `curso.js` (la que empieza por `hashContrasena:`).
 4. Comunica la contraseña a los alumnos por un canal privado.
 
-En el código solo se guarda un código (hash) de la contraseña, nunca la contraseña.
-
 > **Importante:** la contraseña evita que entre quien se encuentre la dirección por casualidad, pero **no es seguridad real**. Cualquiera con conocimientos básicos puede saltársela o abrir un archivo con su enlace directo. Por eso en el campus solo debe haber material del alumno.
 
-## 5. Cambiar el correo del profesorado
+**Correo del profesorado.** En `curso.js`: `correoProfesorado: "profesorado@tu-centro.es",`. Sale como contacto en el aviso legal y la política de privacidad.
 
-En `curso.js`:
+**Pie, aviso legal y privacidad.** El pie de todas las pantallas lleva el «©», la prohibición de uso fuera del curso y los enlaces a `docs/legal.html` (se puede leer sin contraseña). Se cambian en `curso.js`:
 
 ```js
-correoProfesorado: "profesorado@tu-centro.es",
+pie: "Material de uso exclusivamente formativo. Prohibida su reproducción…",
+legal: {
+  titular: "Profesorado del curso",   // quién tiene los derechos y responde del campus
+  anio: "2026",                       // año del ©
+  actualizado: "diciembre de 2026"    // fecha de revisión de los textos legales
+},
 ```
 
-Mientras ponga `@example.com`, el botón «Enviar al profesor» del resumen aparece desactivado y los alumnos solo pueden usar «Copiar resumen».
+Los textos completos están en `docs/legal.html` y describen cómo funciona el campus (sin servidor propio, sin cookies, datos solo en el navegador del alumno). Si cambias el funcionamiento del campus, revísalos.
 
-## 6. Añadir un PDF (u otro archivo) a un módulo
+## 5. Actualizar el temario de un módulo
 
-1. Copia el archivo en `docs/recursos/modulo-N/` (por ejemplo `docs/recursos/modulo-2/temario-modulo-2.pdf`). Usa nombres sin espacios ni tildes.
-2. **Revisa el PDF antes:** sin logos ni nombres institucionales, sin soluciones, sin datos personales reales.
-3. En `curso.js`, en el módulo, dentro de `recursos`, añade una línea:
+**El tema (Word):**
+
+1. Copia el `.docx` nuevo en `docs/recursos/modulo-N/temario/`.
+2. Si se llama igual que el anterior, sustitúyelo y ya está. Si cambia el nombre, cambia también la ruta en `curso.js`, dentro de `temario` de ese módulo.
+
+**La presentación (PowerPoint): antes, quítale las notas del ponente.**
+
+1. Haz una **copia** de tu presentación (nunca trabajes sobre el original).
+2. Abre la copia en PowerPoint: **Archivo → Información → Comprobar si hay problemas → Inspeccionar documento**.
+3. Marca **Notas de la presentación**, pulsa **Inspeccionar** y, en «Notas de la presentación», pulsa **Quitar todo**. Guarda.
+4. Copia esa presentación sin notas en `docs/recursos/modulo-N/temario/` y, si cambia el nombre, actualiza la ruta en `curso.js`.
+
+`REVISAR_CAMPUS.bat` da **error** si una presentación de la web conserva notas del ponente.
+
+Ejemplo de `temario` en `curso.js`:
 
 ```js
-recursos: [
-  { tipo: "pdf", titulo: "Temario del Módulo 2", archivo: "recursos/modulo-2/temario-modulo-2.pdf", tamano: "850 KB" }
+temario: [
+  { tipo: "docx", titulo: "Tema 2 · Los límites de la IA", descripcion: "El tema completo, en Word.", archivo: "recursos/modulo-2/temario/2.- Los límites de la IA.docx", tamano: "86 KB" },
+  { tipo: "pptx", titulo: "Presentación del Módulo 2", descripcion: "Las diapositivas del módulo, en PowerPoint.", archivo: "recursos/modulo-2/temario/Modulo_2_Los_limites_de_la_IA.pptx", tamano: "2,8 MB" }
 ],
 ```
 
-- `tipo`: `"pdf"`, `"txt"`, `"csv"` o `"enlace"` (para una página web; entonces `archivo` es la dirección `https://…`).
-- `tamano` es opcional (el tamaño que ves en las propiedades del archivo).
-- `descripcion` es opcional: `descripcion: "Para repasar en casa."`
+- `tipo`: `"docx"`, `"pptx"`, `"pdf"`, `"txt"`, `"csv"` o `"enlace"` (para una página web; entonces `archivo` es la dirección `https://…`). Los PDF y TXT llevan «Abrir» y «Descargar»; los Word, PowerPoint y CSV, solo «Descargar».
+- `tamano` es opcional (el que ves en las propiedades del archivo, por ejemplo «850 KB» o «2,8 MB»).
+- Con `pendiente: true` en lugar de `archivo`, el archivo sale como «Próximamente».
 
-Para que el temario deje de salir como «Próximamente», sustituye la línea que lleva `pendiente: true` por la del archivo real.
+## 6. Actualizar o añadir una práctica
+
+Cada práctica es un **HTML que funciona solo** (lleva dentro sus textos), en su propia carpeta junto a sus archivos:
+
+```
+docs/recursos/modulo-1/practicas/01-rocotafoto/
+├── Practica_interactiva.html
+└── Queja vecinal al Ayto.docx
+```
+
+**Actualizar una práctica que ya existe:** copia el HTML nuevo (y sus archivos) encima de los anteriores, en la misma carpeta y con el mismo nombre.
+
+> Recomendado: añade al HTML, justo debajo de `<meta charset="utf-8">`, esta línea, que pide a los buscadores que no lo indexen:
+> `<meta name="robots" content="noindex, nofollow">`
+
+**Añadir una práctica nueva:**
+
+1. Crea su carpeta en `docs/recursos/modulo-N/practicas/` (nombre sin espacios ni tildes, por ejemplo `07-nueva-practica`) y copia dentro el HTML y sus archivos.
+2. En `curso.js`, dentro de `practicas: { … }`, añade:
+
+```js
+"07": {
+  titulo: "Nombre de la práctica",
+  modulo: "1",
+  descripcion: "De qué va, en una o dos frases.",
+  abrir: "recursos/modulo-1/practicas/07-nueva-practica/Practica_interactiva.html",
+  materiales: [
+    { tipo: "docx", titulo: "Texto del supuesto", descripcion: "Datos ficticios.", archivo: "recursos/modulo-1/practicas/07-nueva-practica/Supuesto.docx", tamano: "20 KB" }
+  ]
+},
+```
+
+3. Pon su número en la lista `practicas` del módulo: `practicas: ["00", "01", …, "07"]`.
+
+En el campus sale como tarjeta con el botón **«Abrir la práctica»**, que la abre en una pestaña nueva tal cual, y sus archivos para descargar. Una práctica sin `abrir` (como los prompts del Módulo 6) muestra solo sus archivos.
+
+Un módulo sin prácticas lleva `practicas: []` y su apartado «Prácticas» dice que se hacen en clase.
 
 ## 7. Añadir un módulo
 
@@ -92,54 +151,18 @@ Copia un módulo entero (desde `{` hasta `},`) dentro de `modulos: [ … ]` y ca
   id: "7",
   titulo: "Nuevo módulo",
   resumen: "Una o dos frases sobre de qué va.",
-  objetivos: [
-    "Primer objetivo.",
-    "Segundo objetivo."
-  ],
-  ideasClave: [
-    "Primera idea clave.",
-    "Segunda idea clave."
-  ],
-  recursos: [],
-  practicas: ["15"]
+  objetivos: ["Primer objetivo.", "Segundo objetivo."],
+  ideasClave: ["Primera idea clave.", "Segunda idea clave."],
+  temario: [ /* el tema y la presentación (apartado 5) */ ],
+  practicas: []
 },
 ```
 
-El módulo aparece solo en la portada, en el orden en que esté en la lista.
+El módulo aparece en la portada, en el orden en que esté en la lista, con sus dos apartados. Un módulo sin `temario` ni `practicas` (como el Módulo 0) se muestra como una página de lectura.
 
-## 8. Añadir una práctica (como ficha)
+## 8. Avanzado: prácticas guiadas con el motor del campus
 
-Una «ficha» es una práctica sin pasos guiados: objetivo, duración y material. En `practicas: { … }` añade:
-
-```js
-"15": {
-  titulo: "Título de la práctica",
-  modulo: "7",
-  duracion: "30 min",
-  formato: "Parejas",
-  objetivo: "Qué sabrá hacer el alumno al terminar.",
-  enunciado: "El supuesto.\n\nSegundo párrafo si hace falta.",
-  queSeTePide: ["Primera tarea.", "Segunda tarea."],
-  fases: [
-    { titulo: "Fase 1 · Nombre (10 minutos)", texto: "Qué se hace." }
-  ],
-  necesitas: "Qué hace falta.",
-  materiales: [
-    { tipo: "txt", titulo: "Texto del supuesto", archivo: "recursos/modulo-7/15-supuesto.txt", tamano: "2 KB" }
-  ],
-  enlaces: [ { texto: "BOE", url: "https://www.boe.es" } ],
-  ideaFuerza: "La idea con la que debe salir.",
-  pasos: []
-},
-```
-
-Todos los campos son opcionales salvo `titulo` y `modulo`. No olvides poner el número de la práctica en la lista `practicas` de su módulo.
-
-Con `pasos: []` la práctica sale con el aviso «La versión guiada llegará pronto».
-
-## 9. Convertir una ficha en práctica guiada
-
-Rellena `pasos: [ … ]`. Cada paso tiene:
+Además de abrir tus HTML, el campus tiene su propio motor de prácticas guiadas paso a paso (ahora no lo usa ninguna práctica). Para usarlo, en lugar de `abrir` pon `pasos: [ … ]`. Cada paso tiene:
 
 | Campo | Para qué |
 |---|---|
@@ -150,97 +173,42 @@ Rellena `pasos: [ … ]`. Cada paso tiene:
 | `textoCopiable` | (opcional) texto con botón «Copiar». |
 | `queDeberiasVer` | (opcional) **qué debería ver** si va bien. |
 | `pista` | (opcional) se despliega con «Necesito una pista». |
-| `texto`, `lista`, `ejemplo`, `material` | (opcional) contenido para leer, lista, ejemplo del temario y archivos para descargar. |
-| `enResumen: false` | (opcional) no incluir este paso en el resumen del correo. |
-
-### Tipos de paso
+| `texto`, `lista`, `ejemplo`, `material` | (opcional) contenido para leer, lista, ejemplo y archivos para descargar. |
+| `enResumen: false` | (opcional) no incluir este paso en el resumen final. |
 
 | Tipo | Qué hace el alumno | Campos propios |
 |---|---|---|
 | `lectura` | Lee y marca «Hecho». | `etiquetaHecho` |
-| `copiar` | Copia un texto y lo pega en su IA. | `textoCopiable` o `desde: "id"` (texto de otro paso), `textoAntes`, `etiquetaBoton`, `textoPegar`, `nota` |
-| `texto-libre` | Escribe una respuesta. | `pregunta`, `lineas`, `minimo`, `adjunto: "id"` (copia su texto + el de otro paso) |
+| `copiar` | Copia un texto y lo pega en su IA. | `textoCopiable` o `desde: "id"`, `textoAntes`, `etiquetaBoton`, `textoPegar`, `nota` |
+| `texto-libre` | Escribe una respuesta. | `pregunta`, `lineas`, `minimo`, `adjunto: "id"` |
 | `rocotafoto` | Rellena Rol, Contexto, Tarea, Formato y Tono; el prompt se monta solo. | `casillas: { rol: { ejemplo, pista }, … }`, `adjunto` |
-| `constructor` | Rellena casillas que se convierten en un prompt. | `campos: [ { id, etiqueta, explicacion, ejemplo, pista, opcional } ]`, `plantilla` con `{{id}}` y `{{adjunto}}`, `adjunto` |
-| `anonimizar` | Cambia los datos personales de un texto por etiquetas, con «Buscar y cambiar». | `texto`, `etiquetaTexto` |
-| `tokenizar` | Marca datos y la web pone `{{NOMBRE_1}}`… y crea la tabla de equivalencias. | `texto`, `etiquetaTexto`, `minimoDatos` |
+| `constructor` | Rellena casillas que se convierten en un prompt. | `campos`, `plantilla` con `{{id}}` y `{{adjunto}}`, `adjunto` |
+| `anonimizar` | Cambia los datos personales de un texto por etiquetas. | `texto`, `etiquetaTexto` |
+| `tokenizar` | Marca datos; la web pone `{{NOMBRE_1}}`… y crea la tabla de equivalencias. | `texto`, `etiquetaTexto`, `minimoDatos` |
 | `destokenizar` | Pega la respuesta de la IA y recupera los datos con la tabla. | `desde: "id del paso tokenizar"` |
-| `verificar` | Marca una lista de comprobación. | `preguntas` o `preguntasExtra`, `enlaces` (`[]` para ninguno), `notaLista` |
-| `clasificar` | Clasifica tarjetas como SEGURO, MEJORABLE o INSEGURO, explica por qué y reescribe. La web no muestra la solución. | `tarjetas: [ { texto: "…" } ]`, `criterios` |
+| `verificar` | Marca una lista de comprobación. | `preguntas` o `preguntasExtra`, `enlaces`, `notaLista` |
+| `clasificar` | Clasifica tarjetas como SEGURO, MEJORABLE o INSEGURO y reescribe. | `tarjetas: [ { texto: "…" } ]`, `criterios` |
 
-### Ejemplo: una práctica guiada corta
+Al final de una práctica guiada aparece un resumen que el alumno puede enviar por correo (`correoProfesorado`) o copiar.
 
-```js
-pasos: [
-  {
-    id: "leer",
-    tipo: "lectura",
-    titulo: "Lee el caso",
-    instruccion: "Lee el supuesto antes de empezar.",
-    texto: "Una patrulla recibe un aviso por ruidos…"
-  },
-  {
-    id: "prompt",
-    tipo: "rocotafoto",
-    titulo: "Monta tu prompt",
-    instruccion: "Rellena las cinco casillas.",
-    casillas: {
-      rol: { ejemplo: "Actúa como agente de policía local con experiencia en convivencia." },
-      tarea: { pista: "Usa un verbo de acción: redacta, enumera, resume…" }
-    }
-  },
-  {
-    id: "copiar",
-    tipo: "copiar",
-    titulo: "Pégalo en tu IA",
-    instruccion: "Copia el prompt y pégalo en tu IA.",
-    desde: "prompt"
-  },
-  {
-    id: "verificar",
-    tipo: "verificar",
-    titulo: "Revisa la respuesta",
-    instruccion: "Repasa la respuesta con esta lista."
-  }
-]
-```
+## 9. Lo que nunca debes subir
 
-Al final de cada práctica guiada aparece solo el **resumen**: el alumno escribe su nombre y puede enviarlo con «Enviar al profesor» o copiarlo con «Copiar resumen».
+El repositorio es **público**: cualquiera puede verlo y descargarlo, y lo que subes queda en el historial aunque lo borres después.
 
-## 10. Cambiar el texto de un supuesto
+- Soluciones de las prácticas, exámenes y tests con las respuestas, Kahoot.
+- **Presentaciones con notas del ponente** (quítalas antes: apartado 5) y audios del profesorado.
+- Datos personales reales.
+- Las prácticas que son solo del profesor.
 
-Algunos supuestos están **en dos sitios**:
+## 10. Antes de publicar
 
-1. El archivo para descargar: `docs/recursos/modulo-N/…txt`.
-2. Dentro de `curso.js`, en el paso `anonimizar` o `tokenizar` (campo `texto`), para que el alumno pueda trabajar con él en la web.
-
-Si cambias uno, cambia el otro. En `curso.js`, recuerda cambiar las comillas dobles del texto por «».
-
-## 11. Sustituir la práctica provisional 01-B
-
-La práctica **01-B · Prompts seguros, mejorables o inseguros** lleva ocho prompts y tres definiciones **de prueba**. Para poner los definitivos:
-
-1. En `curso.js`, busca `"01-B"`.
-2. Cambia el texto de cada tarjeta en `tarjetas: [ { texto: "…" }, … ]` (puedes poner más o menos de ocho).
-3. Revisa las definiciones en `lista` y en `criterios`.
-4. Borra la línea `provisional: true,` para que desaparezca el aviso «Versión provisional».
-
-## 12. Antes de publicar
-
-1. En la carpeta del repositorio, ejecuta:
-   ```
-   py revisar_campus.py
-   ```
-   Comprueba comas olvidadas, archivos enlazados que no existen, prácticas que faltan, nombres institucionales, material del profesor y recursos de internet.
+1. En la carpeta principal del repositorio, haz **doble clic en `REVISAR_CAMPUS.bat`** (o, en una terminal, `python revisar_campus.py`). Comprueba comas olvidadas, archivos y prácticas que no existen, tamaños, presentaciones con notas del ponente, material del profesor, recursos de internet y nombres institucionales (en la propia web, error; en el material subido tal cual, aviso). Necesita Python; si no lo hay, el aviso lo dice y basta con probar a mano.
 2. Abre `docs/index.html` con doble clic y prueba lo que hayas cambiado.
-3. **Nunca subas** a `docs/` ni al repositorio: soluciones, exámenes, Kahoot, notas del ponente, audios del profesor ni datos personales reales. El repositorio es público.
 
 Tras publicar, GitHub Pages puede tardar unos minutos en mostrar los cambios. Si no los ves, recarga con Ctrl+F5.
 
-## 13. Cosas que conviene saber
+## 11. Cosas que conviene saber
 
-- **El progreso de cada alumno se guarda en su navegador.** Si cambia de ordenador o borra los datos del navegador, empieza de cero.
-- **El campus no se conecta a ninguna IA.** Los alumnos copian y pegan en su cuenta gratuita de Gemini, Claude o ChatGPT.
-- **El detector de datos personales es una ayuda, no una garantía.** Reconoce DNI, NIE, matrículas, teléfonos, correos, IBAN y fechas de nacimiento, pero no nombres ni direcciones.
-- **El correo del resumen** se abre con el programa de correo del alumno. Si el resumen es muy largo, va recortado y se avisa de que use «Copiar resumen».
-- **La tabla de equivalencias** de la tokenización nunca sale del navegador del alumno ni va en el resumen.
+- **El avance de cada alumno se guarda en su navegador**, en cada práctica. Si cambia de ordenador o borra los datos del navegador, empieza de cero. En un ordenador compartido, que pulse «Reiniciar práctica» al terminar.
+- **El campus no se conecta a ninguna IA.** Los alumnos copian y pegan en su propia cuenta.
+- **El tema y la presentación están en Word y PowerPoint.** Quien no tenga esos programas puede abrirlos en el móvil o en otro equipo.

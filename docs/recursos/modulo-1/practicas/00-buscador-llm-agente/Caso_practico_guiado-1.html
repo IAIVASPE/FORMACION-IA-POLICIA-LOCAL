@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica 00 · Buscador, LLM y Agente</title>
+<style>
+:root{--navy:#1E3A8A;--ink:#0F1B3D;--amber:#F59E0B;--amber-soft:#FEF3C7;--bg:#FDFDFC;--line:#E2E8F0;--muted:#64748B;--blue-soft:#EFF6FF}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+header{background:var(--ink);color:#fff;padding:12px 28px}
+header .k{color:var(--amber);font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+header h1{margin:0;font-size:22px}
+nav{display:flex;gap:6px;padding:10px 28px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px 7px 7px;display:flex;gap:8px;align-items:center;color:var(--muted);white-space:nowrap;font-size:15px}
+nav button .n{width:28px;height:28px;border-radius:50%;background:#F1F5F9;display:grid;place-items:center;font-weight:700;font-size:14px}
+nav button.on{border-color:var(--navy);background:var(--blue-soft);color:var(--navy);font-weight:600}
+nav button.on .n{background:var(--navy);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:28px 28px 60px}
+.kick{color:#B45309;font-size:13px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+h2{font-size:30px;margin:2px 0 4px;line-height:1.2}
+.bar{width:50px;height:3px;background:var(--amber);border-radius:2px;margin:8px 0 18px}
+h3{color:var(--navy);font-size:19px;margin:24px 0 8px}
+ol,ul{margin:4px 0;padding-left:24px}li{margin:5px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0}
+.card.amber{background:var(--amber-soft);border-color:#FCD34D}
+.tag{display:inline-block;background:var(--amber);color:var(--ink);font-weight:700;font-size:13px;border-radius:6px;padding:3px 10px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.prompt{position:relative;background:#0F172A;color:#E2E8F0;border-radius:10px;padding:18px 20px;font-family:Consolas,"Cascadia Mono",monospace;font-size:15.5px;white-space:pre-wrap;line-height:1.55}
+.cp{position:absolute;top:10px;right:10px;background:var(--amber);color:var(--ink);border:none;border-radius:6px;padding:5px 12px;font-weight:700;font-size:13px}
+.q{display:inline-flex;align-items:center;background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:6px 12px;margin:4px 6px 4px 0;font-family:Consolas,monospace;font-size:15.5px}
+.q button{border:none;background:none;color:#B45309;font-weight:700;margin-left:8px}
+.big{font-size:44px;font-weight:800;line-height:1.2;color:var(--navy);text-align:center;margin:60px 0}
+.navb{display:flex;justify-content:space-between;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.btn{border:none;border-radius:8px;padding:9px 18px;font-weight:600}
+.btn.am{background:var(--amber);color:var(--ink)}
+.btn.gh{background:#fff;color:var(--navy);border:1px solid #CBD5E1}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+section{display:none}section.on{display:block}
+</style>
+</head>
+<body>
+<header><div class="k">Módulo 1 · Práctica 00 · Profesor y alumnos</div><h1>Una misma tarea, tres enfoques: Buscador · LLM · Agente</h1></header>
+<nav id="nav"></nav>
+<main>
+
+<section data-t="El supuesto">
+  <div class="kick">Práctica 00</div><h2>El supuesto</h2><div class="bar"></div>
+  <p>La Jefatura necesita un <b>informe sobre la siniestralidad vial en España en 2025 y 2026</b>: cuántas personas fallecen en accidentes de tráfico, cómo evoluciona mes a mes y qué diferencias hay entre ambos años.</p>
+  <p>Vamos a abordar la misma tarea de tres formas:</p>
+  <ol>
+    <li><b>Buscador</b>: buscar la información, analizarla, valorarla y redactar el informe.</li>
+    <li><b>LLM</b>: pedir a la IA la siniestralidad de los meses 1 al 6.</li>
+    <li><b>Agente</b>: encargar a la IA en modo agente el informe detallado mes a mes, con gráficos.</li>
+  </ol>
+</section>
+
+<section data-t="Parte 1 · Buscador">
+  <div class="kick">Parte 1 · Motor de búsqueda</div><h2>Buscar, analizar, valorar y redactar</h2><div class="bar"></div>
+  <span class="tag">La explica el profesor · los alumnos no la realizan</span>
+  <p>Así es como se debería hacer el trabajo de forma tradicional:</p>
+  <h3>1 · Buscar en Google (o similar)</h3>
+  <div id="qs"></div>
+  <h3>2 · Analizar</h3>
+  <p>Localizar las <b>fuentes oficiales</b> (notas de prensa mensuales y balances de la DGT, DGT en cifras), abrir los documentos y extraer las cifras de cada mes.</p>
+  <h3>3 · Valorar</h3>
+  <p>Comprobar que los datos son comparables: <b>provisionales o definitivos</b>, fallecidos <b>a 24 horas o a 30 días</b>, solo <b>vías interurbanas</b> o también urbanas.</p>
+  <h3>4 · Trabajar el informe</h3>
+  <p>Ordenar las cifras en una tabla, calcular las variaciones, elaborar los gráficos y redactar las conclusiones.</p>
+</section>
+
+<section data-t="Parte 2 · LLM">
+  <div class="kick">Parte 2 · Modelo de lenguaje</div><h2>Siniestralidad de los meses 1 al 6</h2><div class="bar"></div>
+  <p>Copia el prompt y pégalo en un chat de IA.</p>
+  <div class="prompt" data-p="B"></div>
+</section>
+
+<section data-t="Parte 3 · Agente">
+  <div class="kick">Parte 3 · Agente de IA</div><h2>Informe detallado mes a mes</h2><div class="bar"></div>
+  <p>Copia el prompt y pégalo en una IA en <b>modo agente</b>.</p>
+  <div class="prompt" data-p="C"></div>
+</section>
+
+<section data-t="Compara">
+  <div class="kick">Puesta en común</div><h2>Compara resultados</h2><div class="bar"></div>
+  <div class="big">Compara los tres enfoques</div>
+</section>
+
+<div class="navb"><button class="btn gh" id="prev">← Anterior</button><button class="btn am" id="next">Siguiente →</button></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const secs=[...document.querySelectorAll("section")];let cur=0;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1500);}
+async function copy(x){try{await navigator.clipboard.writeText(x);}catch(e){const a=document.createElement("textarea");a.value=x;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove();}toast("Copiado");}
+function nav(){$("#nav").innerHTML=secs.map((s,i)=>`<button class="${i===cur?'on':''}" data-i="${i}"><span class="n">${i+1}</span>${s.dataset.t}</button>`).join("");document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>show(+b.dataset.i));}
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle("on",k===cur));nav();window.scrollTo(0,0);$("#prev").style.visibility=cur?"visible":"hidden";$("#next").style.visibility=cur<secs.length-1?"visible":"hidden";}
+$("#prev").onclick=()=>show(cur-1);$("#next").onclick=()=>show(cur+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1);});
+const P={
+B:`Actúa como analista de seguridad vial.
+
+Dame la siniestralidad vial en España de los meses 1 al 6 (enero a junio) de 2025 y de 2026: número de personas fallecidas en cada mes, total del semestre y variación porcentual entre ambos años.
+
+Presenta los datos en una tabla e indica la fuente de cada cifra.`,
+C:`OBJETIVO: Elabora un informe detallado de la siniestralidad vial en España, mes a mes, de 2025 y 2026 (hasta el último mes con datos publicados).
+
+PASOS:
+1. Busca en Internet los datos oficiales de la DGT (notas de prensa mensuales, balances anuales y DGT en cifras).
+2. Extrae, para cada mes, los fallecidos y los heridos hospitalizados, y comprueba que los datos de ambos años sean comparables (provisionales o definitivos, a 24 horas o a 30 días, tipo de vía).
+3. Calcula los totales y las variaciones mensuales e interanuales.
+4. Elabora el informe con:
+   - Resumen ejecutivo.
+   - Tabla mes a mes de 2025 y 2026 con sus variaciones.
+   - Gráfico de barras comparando cada mes de ambos años.
+   - Gráfico de líneas con la evolución acumulada.
+   - Gráficos de quesitos con el reparto de fallecidos por tipo de usuario (conductor, pasajero, peatón, motorista, ciclista…), por tipo de vía y por tipo de siniestro.
+   - Conclusiones y propuestas de actuación.
+   - Fuentes, con su enlace.
+5. Entrégamelo como documento descargable (Word o PDF).
+
+REGLAS: Usa solo fuentes oficiales. No inventes ninguna cifra: si un dato no está publicado, indícalo como "no disponible". Señala qué datos son provisionales.`};
+document.querySelectorAll("[data-p]").forEach(d=>{const t=P[d.dataset.p];d.textContent=t;const b=document.createElement("button");b.className="cp";b.textContent="Copiar";b.onclick=()=>copy(t);d.appendChild(b);});
+const qs=["DGT balance siniestralidad 2025","DGT fallecidos tráfico por meses 2026","DGT en cifras siniestralidad vial","DGT nota de prensa balance siniestralidad junio 2026"];
+$("#qs").innerHTML=qs.map(q=>`<span class="q">${q}<button data-q="${q}">Copiar</button></span>`).join("");
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>copy(b.dataset.q));
+show(0);
+</script>
+</body>
+</html>

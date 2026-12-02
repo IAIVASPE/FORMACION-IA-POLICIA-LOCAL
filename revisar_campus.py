@@ -21,6 +21,7 @@ Solo lee archivos: no cambia nada. Es una ayuda, no una garantía:
 después, abre docs/index.html con doble clic y prueba lo que hayas tocado.
 """
 import math
+import zipfile
 import re
 import sys
 from pathlib import Path
@@ -108,13 +109,21 @@ def revisar_sintaxis(js):
 
 
 # ---------------------------------------------------------------- 2-4. Contenido
-def tamano_real(p):
-    kb = p.stat().st_size / 1024
-    return f"{max(1, math.ceil(kb))} KB"
+def tamano_texto(kb):
+    return f"{kb / 1024:.1f} MB".replace(".", ",") if kb >= 1024 else f"{max(1, math.ceil(kb))} KB"
+
+
+def kb_escritos(tam):
+    """«850 KB» → 850; «8,1 MB» → 8294. None si no se entiende."""
+    m = re.match(r"\s*([\d.,]+)\s*(KB|MB)\s*$", tam, flags=re.I)
+    if not m:
+        return None
+    n = float(m.group(1).replace(".", "").replace(",", ".")) if "," in m.group(1) else float(m.group(1))
+    return n * 1024 if m.group(2).upper() == "MB" else n
 
 
 def revisar_contenido(js):
-    # Archivos enlazados y tamaños
+    # Archivos enlazados (temario y materiales) y tamaños
     for m in re.finditer(r'archivo:\s*"([^"]*)"(?:\s*,\s*tamano:\s*"([^"]*)")?', js):
         ruta, tam = m.group(1), m.group(2)
         linea = js.count("\n", 0, m.start()) + 1
@@ -125,13 +134,18 @@ def revisar_contenido(js):
             error(f"curso.js, línea {linea}: no existe el archivo docs/{ruta}")
             continue
         if tam:
-            real = tamano_real(p)
-            try:
-                dif = abs(float(tam.split()[0].replace(",", ".")) - float(real.split()[0]))
-            except ValueError:
-                dif = 99
-            if dif > 1 and dif > float(real.split()[0]) * 0.2:
-                aviso(f"curso.js, línea {linea}: {ruta} pone «{tam}», pero ocupa {real}.")
+            real_kb = p.stat().st_size / 1024
+            escrito = kb_escritos(tam)
+            if escrito is None:
+                aviso(f"curso.js, línea {linea}: no entiendo el tamaño «{tam}» (usa, por ejemplo, «120 KB» o «8,1 MB»).")
+            elif abs(escrito - real_kb) > max(2, real_kb * 0.2):
+                aviso(f"curso.js, línea {linea}: {ruta} pone «{tam}», pero ocupa {tamano_texto(real_kb)}.")
+
+    # Prácticas en HTML que se abren desde el campus («abrir»)
+    for m in re.finditer(r'abrir:\s*"([^"]*)"', js):
+        linea = js.count("\n", 0, m.start()) + 1
+        if not (DOCS / m.group(1)).is_file():
+            error(f"curso.js, línea {linea}: no existe la práctica docs/{m.group(1)}")
 
     # Prácticas: las de cada módulo existen y todas están en algún módulo
     referidas = []
@@ -156,7 +170,7 @@ def revisar_contenido(js):
     if not c or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", c.group(1)):
         aviso("curso.js: el correo del profesorado no parece válido.")
     elif re.search(r"@example\.(com|org|net)$", c.group(1)):
-        aviso("curso.js: el correo del profesorado es el de ejemplo; «Enviar al profesor» estará desactivado.")
+        aviso("curso.js: el correo del profesorado es el de ejemplo (sale como contacto en el aviso legal y la privacidad).")
     codigo = quitar_cadenas_y_comentarios(js)  # sin comentarios: no cuenta los ejemplos explicativos
     for m in re.finditer(r"provisional:\s*true", codigo):
         linea = js.count("\n", 0, m.start()) + 1
@@ -167,27 +181,61 @@ def revisar_contenido(js):
 
 
 # ---------------------------------------------------------------- 5-7. Carpeta docs
+def texto_office(p):
+    """Texto de un .docx o .pptx (sin descomprimir a disco)."""
+    try:
+        with zipfile.ZipFile(p) as z:
+            return " ".join(z.read(n).decode("utf8", "ignore") for n in z.namelist() if n.endswith(".xml")).lower()
+    except zipfile.BadZipFile:
+        error(f"docs/{p.relative_to(DOCS).as_posix()}: el archivo está dañado (no se puede abrir).")
+        return ""
+
+
+def notas_del_ponente(p):
+    """Número de diapositivas con notas del ponente en un .pptx."""
+    con_notas = 0
+    with zipfile.ZipFile(p) as z:
+        for n in z.namelist():
+            if re.match(r"ppt/notesSlides/notesSlide\d+\.xml$", n):
+                t = " ".join(re.findall(r"<a:t>([^<]*)</a:t>", z.read(n).decode("utf8", "ignore"))).strip()
+                if len(re.sub(r"^\d+$", "", t)) > 15:
+                    con_notas += 1
+    return con_notas
+
+
 def revisar_carpeta():
     textos = (".html", ".js", ".css", ".txt", ".md", ".csv", ".json", ".svg")
+    subidos_con_marcas = []  # material subido tal cual (docs/recursos) que lleva nombres institucionales
     for p in sorted(DOCS.rglob("*")):
         if not p.is_file():
             continue
         rel = p.relative_to(DOCS).as_posix()
         nombre = rel.lower()
+        es_recurso = nombre.startswith("recursos/")
         for s in SOSPECHOSOS:
-            if nombre.startswith("recursos/") and s in nombre:
+            if es_recurso and s in nombre:
                 error(f"docs/{rel}: el nombre sugiere material del profesor («{s}»). Revísalo.")
                 break
+        if p.suffix.lower() == ".pptx":
+            n = notas_del_ponente(p)
+            if n:
+                error(f"docs/{rel}: la presentación conserva notas del ponente en {n} diapositiva(s). Súbela sin notas.")
         if p.suffix.lower() in textos:
             contenido = leer(p).lower()
-            for palabra in PROHIBIDAS:
-                if palabra in contenido or palabra in nombre:
-                    error(f"docs/{rel}: aparece «{palabra}».")
-        elif p.suffix.lower() in (".pdf", ".docx", ".pptx"):
-            datos = p.read_bytes().lower()
-            for palabra in PROHIBIDAS:
-                if palabra.encode() in datos:
-                    aviso(f"docs/{rel}: el archivo parece contener «{palabra}». Ábrelo y revísalo (logos, cabeceras).")
+        elif p.suffix.lower() in (".docx", ".pptx"):
+            contenido = texto_office(p)
+        elif p.suffix.lower() == ".pdf":
+            contenido = p.read_bytes().decode("latin-1").lower()
+        else:
+            continue
+        encontradas = [w for w in PROHIBIDAS if w in contenido or w in nombre]
+        if encontradas and es_recurso:
+            subidos_con_marcas.append(f"{rel} ({', '.join(encontradas)})")
+        elif encontradas:
+            error(f"docs/{rel}: aparece «{encontradas[0]}» en la propia web.")
+    if subidos_con_marcas:
+        aviso(f"{len(subidos_con_marcas)} archivo(s) de docs/recursos llevan nombres institucionales "
+              "(material subido tal cual). Revísalos si no deben publicarse así:\n      · " + "\n      · ".join(subidos_con_marcas))
         if p.suffix.lower() in (".html", ".css"):
             for m in re.finditer(r'(?:src|href)\s*=\s*["\'](https?:)?//|@import|url\(\s*["\']?https?:', leer(p), flags=re.I):
                 fragmento = leer(p)[m.start():m.start() + 80].split("\n")[0]

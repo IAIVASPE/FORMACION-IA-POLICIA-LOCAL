@@ -185,23 +185,14 @@
     return !!(p && Array.isArray(p.pasos) && p.pasos.length > 0);
   }
 
-  // Progreso de un módulo: «leído» + prácticas guiadas terminadas
-  function porcentajeModulo(m) {
-    var guiadas = (m.practicas || []).filter(function (id) { return practicaGuiada(C.practicas[id]); });
-    var total = 1 + guiadas.length;
-    var hechas = (Progreso.moduloLeido(m.id) ? 1 : 0) +
-      guiadas.filter(function (id) { return Progreso.practicaTerminada(id); }).length;
-    return Math.round(hechas * 100 / total);
+  // Un módulo con «temario» o «practicas» tiene los dos apartados; si no (Módulo 0), es una página de lectura
+  function tieneApartados(m) {
+    return !!(m.temario || m.practicas);
   }
 
-  function barraProgreso(pct) {
-    return el('div', { 'class': 'progreso' }, [
-      el('div', { 'class': 'progreso-barra', 'aria-hidden': 'true' }, el('span', { style: 'width:' + pct + '%' })),
-      el('span', { 'class': 'progreso-texto' }, pct + ' % completado')
-    ]);
-  }
-
-  var ICONOS = { pdf: 1, txt: 1, csv: 1, enlace: 1 };
+  var ICONOS = { pdf: 1, txt: 1, csv: 1, enlace: 1, docx: 1, pptx: 1 };
+  // Tipos que el navegador sabe mostrar: llevan «Abrir». El resto (Word, PowerPoint, CSV) solo «Descargar».
+  var SE_ABREN = { pdf: 1, txt: 1, enlace: 1, html: 1 };
 
   function itemRecurso(r) {
     var tipo = String(r.tipo || 'doc').toLowerCase();
@@ -218,9 +209,8 @@
     if (r.pendiente || !r.archivo) {
       return el('li', { 'class': 'recurso recurso-pendiente' }, [icono, info, el('span', { 'class': 'etiqueta' }, 'Próximamente')]);
     }
-    // Los CSV no se ven en el navegador (se descargan), así que solo llevan «Descargar»
     var acciones = [];
-    if (tipo !== 'csv') {
+    if (SE_ABREN[tipo]) {
       acciones.push(el('a', { 'class': 'boton boton-secundario', href: r.archivo, target: '_blank', rel: 'noopener' },
         ['Abrir', soloLector(' ' + r.titulo + ' (se abre en otra pestaña)')]));
     }
@@ -252,14 +242,22 @@
   /* ======================================================================
      Pantallas
      ====================================================================== */
+  function resumenModulo(m) {
+    if (!tieneApartados(m)) return 'Para empezar';
+    return 'Temario · ' + textoPracticas((m.practicas || []).length);
+  }
+
   function pintarPortada() {
     document.title = C.titulo;
     var rejilla = el('ul', { 'class': 'rejilla-modulos' }, C.modulos.map(function (m) {
+      var leido = Progreso.moduloLeido(m.id);
       return el('li', null, el('a', { 'class': 'tarjeta-modulo', href: '#/modulo/' + encodeURIComponent(m.id) }, [
         el('span', { 'class': 'modulo-numero' }, 'Módulo ' + m.id),
         el('span', { 'class': 'modulo-titulo' }, m.titulo),
-        el('span', { 'class': 'modulo-practicas' }, textoPracticas((m.practicas || []).length)),
-        barraProgreso(porcentajeModulo(m))
+        el('span', { 'class': 'modulo-practicas' }, [
+          resumenModulo(m),
+          leido ? el('span', { 'class': 'etiqueta etiqueta-terminada etiqueta-leido' }, '✓ Leído') : null
+        ])
       ]));
     }));
     return [
@@ -293,25 +291,43 @@
     return el('section', { 'class': 'bloque' }, partes);
   }
 
+  // Botón principal de una práctica: abre el HTML tal cual (pestaña nueva) o la práctica guiada del campus
+  function botonPractica(pid, p, grande) {
+    var clase = 'boton boton-principal' + (grande ? ' boton-grande' : '');
+    if (p.abrir) {
+      return el('a', { 'class': clase, href: p.abrir, target: '_blank', rel: 'noopener' },
+        ['Abrir la práctica', soloLector(' ' + pid + ': ' + p.titulo + ' (se abre en otra pestaña)')]);
+    }
+    if (practicaGuiada(p)) {
+      var terminada = Progreso.practicaTerminada(pid);
+      var enCurso = !terminada && !!Progreso.practica(pid);
+      return el('a', { 'class': clase, href: '#/practica/' + encodeURIComponent(pid) },
+        [enCurso ? 'Continuar' : terminada ? 'Repasar' : 'Empezar', soloLector(' · Práctica ' + pid + ': ' + p.titulo)]);
+    }
+    return null;
+  }
+
   function tarjetaPractica(pid) {
     var p = C.practicas[pid];
     if (!p) {
       return el('li', { 'class': 'tarjeta-practica' }, el('p', null, 'Práctica ' + pid + ': no está definida en contenido/curso.js.'));
     }
-    var guiada = practicaGuiada(p);
-    var terminada = guiada && Progreso.practicaTerminada(pid);
-    var enCurso = guiada && !terminada && !!Progreso.practica(pid);
-    var estado = !guiada ? 'Ficha' : terminada ? 'Terminada' : enCurso ? 'En curso' : 'Guiada';
     var meta = [p.duracion, p.formato].filter(Boolean).join(' · ');
+    var boton = botonPractica(pid, p, false);
     return el('li', { 'class': 'tarjeta-practica' }, [
       el('div', { 'class': 'practica-cabecera' }, [
-        el('span', { 'class': 'practica-numero' }, 'Práctica ' + pid),
-        el('span', { 'class': 'etiqueta etiqueta-' + estado.toLowerCase().replace(/\s+/g, '-') }, estado)
+        el('span', { 'class': 'practica-numero' }, 'Práctica ' + pid)
       ]),
       el('h3', null, p.titulo),
       meta ? el('p', { 'class': 'practica-meta' }, meta) : null,
-      el('a', { 'class': 'boton boton-principal', href: '#/practica/' + encodeURIComponent(pid) },
-        [guiada ? (enCurso ? 'Continuar' : terminada ? 'Repasar' : 'Empezar') : 'Ver ficha', soloLector(' · Práctica ' + pid + ': ' + p.titulo)])
+      p.descripcion ? parrafos(p.descripcion, 'practica-desc') : null,
+      boton ? el('div', { 'class': 'practica-acciones' }, [boton, p.abrir ? el('span', { 'class': 'nota' }, 'Se abre en una pestaña nueva.') : null]) : null,
+      p.materiales && p.materiales.length
+        ? el('div', { 'class': 'practica-materiales' }, [
+            el('h4', null, p.materiales.length === 1 ? 'Archivo' : 'Archivos'),
+            el('ul', { 'class': 'lista-recursos' }, p.materiales.map(itemRecurso))
+          ])
+        : null
     ]);
   }
 
@@ -337,47 +353,91 @@
     ]);
   }
 
-  function pintarModulo(id) {
+  var APARTADOS = {
+    temario: { titulo: 'Temario', desc: 'El tema y la presentación del módulo' },
+    practicas: { titulo: 'Prácticas', desc: '' }
+  };
+
+  // Las dos opciones del módulo: «Temario» y «Prácticas»
+  function opcionesModulo(m, activo) {
+    var nPracticas = (m.practicas || []).length;
+    return el('nav', { 'class': 'opciones-modulo' + (activo ? ' opciones-compactas' : ''), 'aria-label': 'Apartados del módulo' },
+      ['temario', 'practicas'].map(function (clave) {
+        var desc = clave === 'temario' ? APARTADOS.temario.desc : (nPracticas ? textoPracticas(nPracticas) : 'Sin prácticas en el campus');
+        return el('a', {
+          'class': 'opcion-modulo' + (activo === clave ? ' activa' : ''),
+          href: '#/modulo/' + encodeURIComponent(m.id) + '/' + clave,
+          'aria-current': activo === clave ? 'page' : null
+        }, [
+          el('img', { src: 'assets/img/apartado-' + clave + '.svg', alt: '', width: '44', height: '44', 'class': 'opcion-icono' }),
+          el('span', { 'class': 'opcion-textos' }, [
+            el('span', { 'class': 'opcion-titulo' }, APARTADOS[clave].titulo),
+            el('span', { 'class': 'opcion-desc' }, desc)
+          ])
+        ]);
+      }));
+  }
+
+  function pintarApartadoTemario(m) {
+    var salida = [];
+    if (m.objetivos && m.objetivos.length) salida.push(seccion('En este módulo aprenderás a', lista(m.objetivos)));
+    var archivos = m.temario || [];
+    salida.push(seccion('El tema y la presentación', archivos.length
+      ? [
+          el('ul', { 'class': 'lista-recursos' }, archivos.map(itemRecurso)),
+          el('p', { 'class': 'nota' }, 'El tema está en Word y la presentación en PowerPoint. Si tu ordenador no tiene esos programas, ábrelos en el móvil o en otro equipo.')
+        ]
+      : el('p', null, 'El temario de este módulo estará disponible próximamente.')));
+    if (m.ideasClave && m.ideasClave.length) salida.push(seccion('Ideas clave', lista(m.ideasClave, 'ideas-clave', true)));
+    salida.push(botonLeido(m));
+    return salida;
+  }
+
+  function pintarApartadoPracticas(m) {
+    var ps = m.practicas || [];
+    if (!ps.length) {
+      return [aviso('Este módulo no tiene prácticas en el campus. Las prácticas de este módulo se hacen en clase con el profesorado.', 'info')];
+    }
+    return [
+      C.avisoDatos ? aviso(C.avisoDatos, 'importante') : null,
+      el('ul', { 'class': 'lista-practicas lista-practicas-ancha' }, ps.map(tarjetaPractica))
+    ];
+  }
+
+  function pintarModulo(id, apartado) {
     var m = buscarModulo(id);
     if (!m) return pintarNoEncontrado();
-    document.title = 'Módulo ' + m.id + ' · ' + m.titulo + ' · ' + C.titulo;
+    if (apartado && !APARTADOS[apartado]) return pintarNoEncontrado();
+    var conApartados = tieneApartados(m);
+    if (!conApartados) apartado = undefined;
+    document.title = (apartado ? APARTADOS[apartado].titulo + ' · ' : '') + 'Módulo ' + m.id + ' · ' + m.titulo + ' · ' + C.titulo;
+
+    var miga = [{ texto: 'Inicio', href: '#/' }, { texto: 'Módulo ' + m.id, href: apartado ? '#/modulo/' + encodeURIComponent(m.id) : null }];
+    if (apartado) miga.push({ texto: APARTADOS[apartado].titulo });
 
     var salida = [
-      migas([{ texto: 'Inicio', href: '#/' }, { texto: 'Módulo ' + m.id }]),
+      migas(miga),
       el('header', { 'class': 'cabecera-pagina' }, [
-        el('p', { 'class': 'antetitulo' }, 'Módulo ' + m.id),
+        el('p', { 'class': 'antetitulo' }, 'Módulo ' + m.id + (apartado ? ' · ' + APARTADOS[apartado].titulo : '')),
         el('h1', { tabindex: '-1' }, m.titulo),
         parrafos(m.resumen, 'entradilla')
       ])
     ];
 
-    if (m.objetivos && m.objetivos.length) salida.push(seccion('En este módulo aprenderás a', lista(m.objetivos)));
-    (m.secciones || []).forEach(function (s) { salida.push(pintarSeccionPropia(s)); });
-    if (m.ideasClave && m.ideasClave.length) salida.push(seccion('Ideas clave', lista(m.ideasClave, 'ideas-clave', true)));
-
-    // Material: el del módulo + el de sus prácticas (sin repetir)
-    var materialPracticas = [];
-    var vistos = {};
-    (m.practicas || []).forEach(function (pid) {
-      var p = C.practicas[pid];
-      (p && p.materiales || []).forEach(function (r) {
-        var clave = r.archivo || r.titulo;
-        if (!vistos[clave]) { vistos[clave] = true; materialPracticas.push(r); }
-      });
-    });
-    var material = [];
-    if (m.recursos && m.recursos.length) material.push(el('ul', { 'class': 'lista-recursos' }, m.recursos.map(itemRecurso)));
-    if (materialPracticas.length) {
-      material.push(el('h3', null, 'Material de las prácticas'));
-      material.push(el('ul', { 'class': 'lista-recursos' }, materialPracticas.map(itemRecurso)));
-    }
-    if (material.length) salida.push(seccion('Material para descargar', material));
-
-    if (m.practicas && m.practicas.length) {
-      salida.push(seccion('Prácticas', el('ul', { 'class': 'lista-practicas' }, m.practicas.map(tarjetaPractica))));
+    if (!conApartados) {
+      // Página de lectura (Módulo 0)
+      if (m.objetivos && m.objetivos.length) salida.push(seccion('En este módulo aprenderás a', lista(m.objetivos)));
+      (m.secciones || []).forEach(function (s) { salida.push(pintarSeccionPropia(s)); });
+      if (m.ideasClave && m.ideasClave.length) salida.push(seccion('Ideas clave', lista(m.ideasClave, 'ideas-clave', true)));
+      salida.push(botonLeido(m));
+    } else {
+      if (!apartado) salida.push(el('p', { 'class': 'elige-apartado' }, 'Elige un apartado:'));
+      salida.push(opcionesModulo(m, apartado));
+      (m.secciones || []).forEach(function (s) { if (!apartado) salida.push(pintarSeccionPropia(s)); });
+      if (apartado === 'temario') salida = salida.concat(pintarApartadoTemario(m));
+      if (apartado === 'practicas') salida = salida.concat(pintarApartadoPracticas(m));
     }
 
-    salida.push(botonLeido(m));
     salida.push(navegacionModulos(C.modulos.indexOf(m)));
     return salida;
   }
@@ -390,10 +450,12 @@
     if (p.formato) meta.push(el('li', null, [el('strong', null, 'Formato: '), p.formato]));
     if (p.tecnica) meta.push(el('li', null, [el('strong', null, 'Técnica: '), p.tecnica]));
 
+    var hrefPracticas = m ? '#/modulo/' + encodeURIComponent(m.id) + '/practicas' : null;
     var salida = [
       migas([
         { texto: 'Inicio', href: '#/' },
         m ? { texto: 'Módulo ' + m.id, href: '#/modulo/' + encodeURIComponent(m.id) } : null,
+        m ? { texto: 'Prácticas', href: hrefPracticas } : null,
         { texto: 'Práctica ' + pid }
       ].filter(Boolean)),
       el('header', { 'class': 'cabecera-pagina' }, [
@@ -404,8 +466,11 @@
     ];
 
     if (window.Practicas && p.provisional) salida.push(window.Practicas.avisoProvisional(p));
-    if (!guiada) salida.push(aviso('La **versión guiada** de esta práctica llegará pronto. De momento, aquí tienes la ficha.', 'info'));
-    else salida.push(aviso('Esta práctica es **guiada**: el campus te lleva paso a paso. Al final podrás enviar un resumen al profesorado.', 'info'));
+    if (guiada) salida.push(aviso('Esta práctica es **guiada**: el campus te lleva paso a paso. Al final podrás enviar un resumen al profesorado.', 'info'));
+    if (p.descripcion) salida.push(seccion('De qué va', parrafos(p.descripcion)));
+    if (p.abrir) {
+      salida.push(el('div', { 'class': 'acciones-pagina' }, [botonPractica(pid, p, true), el('span', { 'class': 'nota' }, 'Se abre en una pestaña nueva.')]));
+    }
     if (p.objetivo) salida.push(seccion('Objetivo', parrafos(p.objetivo)));
     if (p.enunciado) salida.push(seccion('El supuesto', parrafos(p.enunciado)));
     if (p.lista && p.lista.elementos) salida.push(seccion(p.lista.titulo || 'Lista', lista(p.lista.elementos, null, true)));
@@ -436,7 +501,7 @@
           enCurso ? 'Continuar la práctica' : 'Empezar la práctica'));
       }
     }
-    if (m) acciones.push(el('a', { 'class': 'boton boton-secundario', href: '#/modulo/' + encodeURIComponent(m.id) }, '← Volver al módulo'));
+    if (m) acciones.push(el('a', { 'class': 'boton boton-secundario', href: hrefPracticas }, '← Volver a las prácticas'));
     salida.push(el('div', { 'class': 'acciones-pagina' }, acciones));
     return salida;
   }
@@ -476,7 +541,7 @@
     var contenido;
     try {
       if (!r.length) contenido = pintarPortada();
-      else if (r[0] === 'modulo' && r[1] !== undefined) contenido = pintarModulo(r[1]);
+      else if (r[0] === 'modulo' && r[1] !== undefined) contenido = pintarModulo(r[1], r[2]);
       else if (r[0] === 'practica' && r[1] !== undefined) contenido = pintarPractica(r[1], r.slice(2));
       else contenido = pintarNoEncontrado();
     } catch (e) {

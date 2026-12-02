@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica 05 · Chain-of-Thought – Práctica interactiva</title>
+<style>
+:root{
+  --navy:#1E3A8A; --ink:#0F1B3D; --amber:#F59E0B; --amber-soft:#FEF3C7; --orange:#F8C471;
+  --bg:#FDFDFC; --line:#E2E8F0; --muted:#64748B; --blue-soft:#EFF6FF; --blue-2:#DBEAFE;
+  --red:#DC2626; --red-soft:#FEE2E2; --green:#15803D; --green-soft:#DCFCE7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.5;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+/* top */
+header{background:var(--ink);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header .kicker{color:var(--amber);font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+header h1{margin:0;font-size:21px;font-weight:700;line-height:1.2}
+header .right{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:12px;color:#CBD5E1}
+header .right button{background:transparent;border:1px solid #475569;color:#E2E8F0;border-radius:6px;padding:5px 10px;font-size:12px}
+header .right button:hover{border-color:var(--amber);color:var(--amber)}
+/* stepper */
+nav.steps{display:flex;gap:6px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.steps button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px 6px 6px;white-space:nowrap;color:var(--muted);font-size:14px}
+nav.steps button .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F1F5F9;color:var(--muted);font-weight:700;font-size:13px}
+nav.steps button.done .n{background:var(--green-soft);color:var(--green)}
+nav.steps button.active{border-color:var(--navy);color:var(--navy);font-weight:600;background:var(--blue-soft)}
+nav.steps button.active .n{background:var(--navy);color:#fff}
+/* layout */
+main{flex:1;display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.15fr);gap:0;min-height:0}
+#left{overflow:auto;padding:22px 26px 30px;border-right:1px solid var(--line)}
+#right{display:flex;flex-direction:column;min-height:0;background:#F8FAFC}
+@media (max-width:980px){main{grid-template-columns:1fr}#right{min-height:80vh}}
+.kick{color:#B45309;font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;margin-bottom:2px}
+h2{margin:0 0 6px;font-size:24px;line-height:1.25}
+h2+.bar{width:44px;height:3px;background:var(--amber);border-radius:2px;margin:6px 0 16px}
+h3{font-size:16px;margin:20px 0 8px;color:var(--navy)}
+p{margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card.amber{background:var(--amber-soft);border-color:#FCD34D}
+.card.blue{background:var(--blue-soft);border-color:var(--blue-2)}
+.card.red{background:var(--red-soft);border-color:#FCA5A5}
+.card.green{background:var(--green-soft);border-color:#86EFAC}
+.card h4{margin:0 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.card.amber h4{color:#92400E}.card.red h4{color:#991B1B}.card.green h4{color:#166534}
+ul,ol{margin:4px 0 8px;padding-left:22px}
+li{margin:3px 0}
+.pill{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;font-size:13px;margin-right:6px}
+.pill.am{background:var(--amber);color:var(--ink)}
+code,.tok{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;background:var(--blue-2);color:var(--navy);padding:1px 5px;border-radius:4px}
+textarea,input[type=text]{width:100%;font:inherit;border:1px solid #CBD5E1;border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--blue-2);border-color:var(--navy)}
+label.f{display:block;font-weight:700;margin:14px 0 2px;color:var(--ink)}
+.guide{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.btn{border:none;border-radius:8px;padding:9px 16px;font-weight:600;background:var(--navy);color:#fff}
+.btn:hover{background:#172E6E}
+.btn.am{background:var(--amber);color:var(--ink)}.btn.am:hover{background:#D97706}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid #CBD5E1}.btn.ghost:hover{border-color:var(--navy)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.navbtns{display:flex;justify-content:space-between;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.ais{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ais a{text-decoration:none;border:1px solid #CBD5E1;border-radius:8px;padding:6px 11px;color:var(--ink);background:#fff;font-size:13.5px;font-weight:600}
+.ais a:hover{border-color:var(--navy);color:var(--navy)}
+.ex{display:none;margin-top:6px;font-size:13.5px;background:#F8FAFC;border-left:3px solid var(--amber);padding:8px 10px;border-radius:0 6px 6px 0;white-space:pre-wrap}
+.ex.show{display:block}
+.linkish{margin-top:4px;background:none;border:none;color:#B45309;font-size:13px;font-weight:600;padding:0}
+.preview{white-space:pre-wrap;font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;background:#0F172A;color:#E2E8F0;border-radius:8px;padding:12px 14px;max-height:340px;overflow:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+table.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+table.cmp td.c{text-align:center;width:90px}
+table.cmp input{width:18px;height:18px}
+.score{font-weight:700;font-size:20px;color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1}
+/* right panel */
+.ptop{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.ptop .t{font-weight:700;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+.tabs{display:flex;gap:4px}
+.tabs button{border:1px solid var(--line);background:#F8FAFC;border-radius:6px;padding:4px 10px;font-size:13px;color:var(--muted)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mode{margin-left:auto;display:flex;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden}
+.mode button{border:none;background:#fff;padding:5px 12px;font-size:13px;color:var(--muted)}
+.mode button.on{background:var(--amber);color:var(--ink);font-weight:700}
+.pbody{flex:1;min-height:0;padding:12px 16px;display:flex;flex-direction:column}
+#doc{flex:1;min-height:240px;font-size:15px;line-height:1.65;resize:none}
+#docView{flex:1;min-height:240px;overflow:auto;background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:9px 11px;white-space:pre-wrap;line-height:1.65;font-size:15px;display:none}
+#docView mark.s{background:#FECACA;color:#7F1D1D;border-radius:3px;padding:0 2px;cursor:pointer}
+#docView mark.k{background:var(--blue-2);color:var(--navy);border-radius:3px;padding:0 2px;font-family:Consolas,monospace;font-size:13.5px}
+.tools{border-top:1px solid var(--line);background:#fff;padding:10px 16px}
+.tools .row input{flex:1;min-width:120px;padding:6px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{border:1px solid #CBD5E1;background:#fff;border-radius:999px;padding:2px 9px;font-size:12.5px;font-family:Consolas,monospace;color:var(--navy)}
+.chip:hover{border-color:var(--navy)}
+.chip.s{background:var(--red-soft);border-color:#FCA5A5;color:#991B1B}
+.status{font-size:13px;margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.status .ok{color:var(--green);font-weight:700}.status .ko{color:var(--red);font-weight:700}
+.muted{color:var(--muted);font-size:13px}
+.lst{display:flex;flex-direction:column;gap:6px}
+.lst .it{display:flex;gap:6px;align-items:flex-start}
+.lst .it .num{flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;margin-top:5px}
+.lst .it textarea{flex:1}
+.lst .it button{margin-top:5px}
+.struct{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.struct span{background:var(--navy);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
+.struct span b{color:var(--amber);margin-right:5px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="kicker" id="hk"></div>
+    <h1 id="ht"></h1>
+  </div>
+  <div class="right">
+    <button id="resetAll" title="Borra todo lo escrito en esta práctica">Reiniciar práctica</button>
+  </div>
+</header>
+<nav class="steps" id="steps"></nav>
+<main>
+  <section id="left"></section>
+  <section id="right">
+    <div class="ptop">
+      <span class="t" id="ptitle">Texto</span>
+      <div class="tabs" id="tabs"></div>
+      <div class="row" style="margin-left:auto"><button class="btn ghost sm" id="bOrig">Restaurar original</button><button class="btn ghost sm" id="bCopyDoc">Copiar texto</button></div>
+    </div>
+    <div class="pbody"><textarea id="doc" spellcheck="false"></textarea></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const CFG = {"id": "05_chain_of_thought", "kicker": "Módulo 1 · Práctica 05", "practica": "Práctica 05", "tecnica": "Chain-of-Thought", "docs": [{"id": "d", "name": "Supuesto", "label": "Supuesto:", "text": "En un control preventivo de alcoholemia en casco urbano, la Policía Local da el alto a un turismo. El conductor manifiesta no llevar el DNI encima, pero facilita verbalmente el nombre, apellidos y número de DNI de su hermano (quien tiene el permiso de conducir en vigor).\n\nAl presentar síntomas leves de ingesta alcohólica, se le somete a la primera prueba en el etilómetro evidencial, arrojando 0,72 mg/l. Acto seguido, el conductor se niega rotundamente a realizar la segunda prueba de verificación (\"ya he soplado una vez y no voy a soplar más\"), y firma la diligencia de negativa con el nombre de su hermano.\n\nAl trasladarlo a dependencias policiales (o comprobar su fotografía en las bases de datos policiales/DGT para verificar su identidad), los agentes descubren que no es quien dice ser: es D. Carlos R., quien tiene una suspensión judicial vigente del permiso de conducir por sentencia firme.\n\nLa duda: ¿Qué delitos concurren exactamente y cómo se relacionan entre sí (concurso real, ideal o delito absorbido)? ¿Es delito dar los datos del hermano y firmar por él? ¿Cómo debe aplicarse la LECrim respecto a la detención y el momento de la lectura de derechos?"}], "baselineDocs": ["d"], "finalDocs": ["d"], "supuestoHTML": "<p>Control de alcoholemia: el conductor da los datos de su hermano, arroja 0,72 mg/l, se niega a la segunda prueba, firma con el nombre del hermano y resulta tener el permiso suspendido judicialmente.<\/p><p><b>Objetivo:<\/b> que la IA razone qué delitos concurren y cómo, si es delito usar la identidad del hermano y cómo aplicar la LECrim.<\/p>", "anonHTML": "<p>Edita el texto del panel y sustituye manualmente los datos personales antes de pasárselo a la IA.<\/p>", "sinGoalHTML": "Plantea a la IA, como mejor sepas, las dudas del supuesto.", "tecnicaHTML": "<p>Obliga a la IA a razonar paso a paso, por fases, antes de concluir. Sin darle pistas ni artículos.<\/p><div class=\"struct\"><span>Rol<\/span><span>Instrucción<\/span><span>Fases del razonamiento<\/span><\/div>", "fields": [{"id": "rol", "label": "Rol", "head": "", "rows": 2}, {"id": "ins", "label": "Instrucción", "head": "", "rows": 2}, {"id": "fases", "type": "list", "label": "Fases", "head": "", "itemPrefix": "Fase ", "itemWord": "fase", "items": ["", "", "", "", ""], "newItem": "NOMBRE DE LA FASE: …"}]};
+const AIS = [
+  ["Copilot (cuenta de trabajo)","https://m365.cloud.microsoft/chat"],
+  ["Copilot","https://copilot.microsoft.com"],
+  ["ChatGPT","https://chatgpt.com"],
+  ["Gemini","https://gemini.google.com"],
+  ["Claude","https://claude.ai"],
+  ["Le Chat (Mistral)","https://chat.mistral.ai"],
+  ["Perplexity","https://www.perplexity.ai"]
+];
+const STEPS = [
+  {id:"supuesto", t:"El supuesto"},
+  {id:"anon", t:CFG.anonTitle || "Anonimiza"},
+  {id:"sin", t:"Prueba sin técnica"},
+  {id:"tecnica", t:CFG.tecnica},
+  {id:"envia", t:"Copia y pega en la IA"},
+  {id:"compara", t:"Compara resultados"}
+];
+const KEY = "ivaspe_practica_" + CFG.id;
+let S = load() || fresh();
+function fresh(){
+  const docs = {}; CFG.docs.forEach(d => docs[d.id] = d.text);
+  const fields = {}; CFG.fields.forEach(f => fields[f.id] = f.type === "list" ? f.items.map(()=> "") : "");
+  return {step:0, done:{}, docs, tab:CFG.docs[0].id, fields, sinPrompt:"", notesSin:"", notesCon:"", finalPrompt:"", finalEdited:false, checks:{}, refl:{}, hist:[]};
+}
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.docs) return s; }catch(e){} return null; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),1800); }
+async function copy(txt, msg){
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(_){} ta.remove(); }
+  toast(msg || "Copiado al portapapeles");
+}
+function aiLinks(){ return '<div class="ais">' + AIS.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]} ↗</a>`).join("") + "</div>"; }
+
+/* ---------- panel derecho ---------- */
+function docObj(id){ return CFG.docs.find(d=>d.id===id); }
+function renderPanel(){
+  $("tabs").innerHTML = CFG.docs.length > 1 ? CFG.docs.map(d=>`<button data-t="${d.id}" class="${d.id===S.tab?'on':''}">${esc(d.name)}</button>`).join("") : "";
+  $("ptitle").textContent = CFG.docs.length > 1 ? "Documentos" : CFG.docs[0].name;
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { S.tab=b.dataset.t; save(); renderPanel(); });
+  $("doc").value = S.docs[S.tab];
+}
+$("doc").addEventListener("input", () => { S.docs[S.tab] = $("doc").value; save(); refreshLive(); });
+$("bOrig").onclick = () => { if(!confirm("¿Restaurar el texto original? Perderás tus cambios.")) return; S.docs[S.tab] = docObj(S.tab).text; save(); renderPanel(); refreshLive(); };
+$("bCopyDoc").onclick = () => copy(S.docs[S.tab], "Texto copiado");
+$("resetAll").onclick = () => { if(confirm("¿Borrar todo lo escrito en esta práctica y empezar de cero?")){ S = fresh(); save(); renderAll(); } };
+
+/* ---------- composición de prompts ---------- */
+function docsBlock(ids){
+  return ids.map(id => { const d = docObj(id); return (d.label ? d.label + "\n" : "") + S.docs[id].trim(); }).join("\n\n");
+}
+function sinFull(){ return (S.sinPrompt.trim() ? S.sinPrompt.trim() + "\n\n" : "") + docsBlock(CFG.baselineDocs); }
+function assemble(){
+  const parts = [];
+  CFG.fields.forEach(f => {
+    let v = S.fields[f.id];
+    if(f.type === "list"){
+      const items = v.map(x=>x.trim()).filter(Boolean);
+      if(!items.length) return;
+      v = items.map((x,i) => (f.itemPrefix||"Paso ") + (i+1) + ": " + x).join("\n");
+    } else { v = (v||"").trim(); if(!v) return; }
+    parts.push((f.head ? f.head + "\n" : "") + v);
+  });
+  parts.push(docsBlock(CFG.finalDocs)); return parts.filter(Boolean).join("\n\n");
+}
+function refreshLive(){
+    const fp = $("finalTA"); if(fp && !S.finalEdited){ S.finalPrompt = assemble(); fp.value = S.finalPrompt; }
+}
+
+/* ---------- pasos ---------- */
+function stepNav(){
+  $("steps").innerHTML = STEPS.map((s,i)=>`<button data-i="${i}" class="${i===S.step?'active':''} ${S.done[i]?'done':''}"><span class="n">${S.done[i]&&i!==S.step?'✓':i+1}</span>${esc(s.t)}</button>`).join("");
+  document.querySelectorAll("#steps button").forEach(b => b.onclick = () => go(+b.dataset.i));
+}
+function go(i){ S.done[S.step] = true; S.step = Math.max(0, Math.min(STEPS.length-1, i)); save(); renderLeft(); stepNav(); $("left").scrollTop = 0; }
+function navBtns(){
+  const prev = S.step>0 ? `<button class="btn ghost" onclick="go(${S.step-1})">← Anterior</button>` : "<span></span>";
+  const next = S.step<STEPS.length-1 ? `<button class="btn am" onclick="go(${S.step+1})">Siguiente: ${esc(STEPS[S.step+1].t)} →</button>` : "<span></span>";
+  return `<div class="navbtns">${prev}${next}</div>`;
+}
+function head(k, t){ return `<div class="kick">Paso ${S.step+1} de ${STEPS.length} · ${esc(k)}</div><h2>${esc(t)}</h2><div class="bar"></div>`; }
+
+function renderLeft(){
+  const L = $("left"); const id = STEPS[S.step].id; let h = "";
+  if(id === "supuesto"){ h += head(CFG.practica, "El supuesto") + CFG.supuestoHTML; }
+  if(id === "anon"){ h += head(CFG.practica, CFG.anonTitle || "Anonimiza") + CFG.anonHTML; }
+  if(id === "sin"){
+    h += head(CFG.practica, "Prueba sin técnica");
+    h += `<p>${CFG.sinGoalHTML}</p>`;
+    h += `<label class="f">Tu petición</label><textarea id="sinTA" rows="3">${esc(S.sinPrompt)}</textarea>`;
+    h += `<div class="row" style="margin-top:10px"><button class="btn am" id="bCopySin">📋 Copiar petición + texto</button></div>`;
+  }
+  if(id === "tecnica"){
+    h += head(CFG.practica, CFG.tecnica) + CFG.tecnicaHTML;
+    CFG.fields.forEach(f => {
+      h += `<label class="f">${esc(f.label)}</label>`;
+      if(f.type === "list"){
+        h += `<div class="lst">` + S.fields[f.id].map((v,i)=>`<div class="it"><span class="num">${i+1}</span><textarea rows="2" data-f="${f.id}" data-i="${i}">${esc(v)}</textarea><button class="btn ghost sm" data-del="${f.id}" data-i="${i}" title="Quitar">✕</button></div>`).join("") + `</div>
+              <button class="btn ghost sm" style="margin-top:6px" data-add="${f.id}">+ Añadir ${esc(f.itemWord||"paso")}</button>`;
+      } else h += `<textarea rows="${f.rows||3}" data-f="${f.id}">${esc(S.fields[f.id])}</textarea>`;
+    });
+  }
+  if(id === "envia"){
+    h += head(CFG.practica, "Copia y pega en la IA");
+    h += `<p>Copia el prompt y pégalo en un <b>chat nuevo</b> de la IA que elijas.</p>`;
+    h += `<textarea id="finalTA" rows="16" style="font-family:Consolas,monospace;font-size:13px">${esc(S.finalEdited ? S.finalPrompt : assemble())}</textarea>`;
+    h += `<div class="row" style="margin-top:8px"><button class="btn am" id="bCopyFin">📋 Copiar prompt</button><button class="btn ghost sm" id="bRegen">↻ Regenerar</button></div>`;
+  }
+  if(id === "compara"){
+    h += head(CFG.practica, "Compara resultados");
+    h += `<div style="font-size:44px;font-weight:800;line-height:1.2;color:var(--navy);margin:60px 0;text-align:center">Compara ambos resultados</div>`;
+  }
+  h += navBtns();
+  L.innerHTML = h;
+  bindLeft();
+}
+function bindLeft(){
+  const on = (id, ev, fn) => { const e=$(id); if(e) e.addEventListener(ev, fn); };
+  on("sinTA","input", e => { S.sinPrompt = e.target.value; save(); refreshLive(); });
+  on("bCopySin","click", () => copy(sinFull(), "Copiado"));
+  on("nSin","input", e => { S.notesSin = e.target.value; save(); });
+  on("nCon","input", e => { S.notesCon = e.target.value; save(); });
+  on("nSin2","input", e => { S.notesSin = e.target.value; save(); });
+  on("nCon2","input", e => { S.notesCon = e.target.value; save(); });
+  on("finalTA","input", e => { S.finalPrompt = e.target.value; S.finalEdited = true; save(); });
+  on("bRegen","click", () => { S.finalEdited = false; S.finalPrompt = assemble(); $("finalTA").value = S.finalPrompt; save(); toast("Prompt regenerado"); });
+  on("bCopyFin","click", () => copy($("finalTA").value, "Copiado"));
+  on("bExport","click", exportTxt);
+  document.querySelectorAll("#left textarea[data-f]").forEach(t => t.addEventListener("input", () => {
+    const f = t.dataset.f; if(t.dataset.i !== undefined) S.fields[f][+t.dataset.i] = t.value; else S.fields[f] = t.value; S.finalEdited = false; save();
+  }));
+  document.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => $("ex_"+b.dataset.ex).classList.toggle("show"));
+  document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { S.fields[b.dataset.add].push(""); save(); renderLeft(); });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const a=S.fields[b.dataset.del]; if(a.length>1){ a.splice(+b.dataset.i,1); save(); renderLeft(); } });
+  document.querySelectorAll("[data-ck]").forEach(c => c.onchange = () => { S.checks[c.dataset.ck] = c.checked; save(); scores(); });
+  document.querySelectorAll("[data-rf]").forEach(t => t.addEventListener("input", () => { S.refl[t.dataset.rf] = t.value; save(); }));
+  if($("scS")) scores();
+  refreshLive();
+}
+function scores(){
+  const n = CFG.criteria.length; let a=0,b=0;
+  for(let i=0;i<n;i++){ if(S.checks["s"+i]) a++; if(S.checks["c"+i]) b++; }
+  $("scS").textContent = a+"/"+n; $("scC").textContent = b+"/"+n;
+}
+function exportTxt(){
+  const t = [`PRÁCTICA: ${CFG.practica} – ${CFG.tecnica}`, "", "=== TEXTO ANONIMIZADO ===", docsBlock(CFG.docs.map(d=>d.id)), "",
+    "=== PETICIÓN SIN TÉCNICA ===", S.sinPrompt, "", "=== RESPUESTA SIN TÉCNICA ===", S.notesSin, "",
+    "=== PROMPT CON TÉCNICA ===", S.finalEdited ? S.finalPrompt : assemble(), "", "=== RESPUESTA CON TÉCNICA ===", S.notesCon, "",
+    "=== REFLEXIÓN ===", ...CFG.questions.map((q,i)=> "- " + q + "\n  " + (S.refl[i]||""))].join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));
+  a.download = "Practica_" + CFG.id + ".txt"; a.click();
+}
+function renderAll(){ document.title = CFG.practica + " · " + CFG.tecnica;
+  $("hk").textContent = CFG.kicker; $("ht").textContent = CFG.practica + " · " + CFG.tecnica;
+  if(!S.tab || !docObj(S.tab)) S.tab = CFG.docs[0].id;
+  stepNav(); renderLeft(); renderPanel();
+}
+renderAll();
+</script>
+</body>
+</html>

@@ -520,3 +520,41 @@ mark.sospecha:hover { background: #f9cfcb; }
 .pagina-legal h3 { font-size: 1.05rem; margin-top: 1.4rem; }
 .pagina-legal section { scroll-margin-top: 1rem; }
 a.boton-cabecera { text-decoration: none; }
+
+/* ==========================================================================
+   Módulos con dos apartados (Temario / Prácticas) y prácticas en HTML
+   ========================================================================== */
+.elige-apartado { font-weight: 650; color: var(--azul-800); margin-bottom: .5rem; }
+.opciones-modulo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 1.5rem; }
+.opcion-modulo {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.3rem 1.4rem; min-height: 96px;
+  background: var(--blanco); color: var(--texto); text-decoration: none;
+  border: 2px solid var(--borde); border-left: 8px solid var(--azul-800); border-radius: var(--radio);
+  box-shadow: var(--sombra); transition: transform .12s, border-color .12s;
+}
+.opcion-modulo:hover { transform: translateY(-2px); border-left-color: var(--ambar-500); color: var(--texto); }
+.opcion-modulo.activa { border-color: var(--azul-800); border-left-color: var(--ambar-500); background: var(--azul-50); }
+.opcion-icono { flex: none; }
+.opcion-textos { display: flex; flex-direction: column; }
+.opcion-titulo { font-size: 1.35rem; font-weight: 750; color: var(--azul-900); }
+.opcion-desc { color: var(--texto-suave); font-size: .95rem; }
+.opciones-compactas .opcion-modulo { min-height: 72px; padding: .8rem 1.1rem; }
+.opciones-compactas .opcion-titulo { font-size: 1.15rem; }
+
+.lista-practicas-ancha { grid-template-columns: 1fr; }
+.lista-practicas-ancha .tarjeta-practica { background: var(--blanco); box-shadow: var(--sombra); padding: 1.2rem 1.4rem; }
+.practica-desc { color: var(--texto); margin-bottom: .6rem; }
+.practica-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin: .3rem 0 .4rem; }
+.practica-acciones .nota { margin: 0; }
+.tarjeta-practica .practica-acciones .boton { margin-top: 0; }
+.practica-materiales { border-top: 1px solid var(--borde); margin-top: .6rem; padding-top: .4rem; }
+.practica-materiales h4 { margin: .4rem 0 0; font-size: .95rem; color: var(--texto-suave); }
+.practica-materiales .lista-recursos { margin-bottom: 0; }
+.etiqueta-leido { margin-left: .5rem; }
+
+@media (max-width: 640px) {
+  .opciones-modulo { grid-template-columns: 1fr; }
+}
+/* Los nombres de archivo largos sin espacios se parten en vez de ensanchar la página */
+.recurso-titulo, .recurso-desc { overflow-wrap: anywhere; }
