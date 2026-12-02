@@ -373,16 +373,27 @@
 
   TIPOS['texto-libre'] = {
     pintar: function (ctx) {
+      // Si el paso lleva «adjunto», se ve en directo lo que se va a copiar: petición + texto del otro paso
+      var previa = ctx.paso.adjunto ? el('pre', { 'class': 'texto-copiable prompt-montado', tabindex: '0' }) : null;
+      function actualizarPrevia() {
+        if (!previa) return;
+        previa.textContent = TIPOS['texto-libre'].salida(ctx).trim() || 'Escribe tu petición arriba.';
+      }
       var campo = campoTexto({
         id: 'respuesta-' + ctx.id, etiqueta: ctx.paso.pregunta || 'Tu respuesta', ayuda: ctx.paso.ayuda,
         valor: ctx.datos.texto, lineas: ctx.paso.lineas || 5,
-        alCambiar: function (v) { ctx.datos.texto = v; ctx.cambio(); }
+        alCambiar: function (v) { ctx.datos.texto = v; actualizarPrevia(); ctx.cambio(); }
       });
       var partes = [campo.nodo];
       if (ctx.paso.adjunto) {
-        partes.push(el('p', { 'class': 'nota' }, 'Al copiar, el campus pone debajo de tu petición el texto anonimizado del paso anterior.'));
+        var i = buscarIndice(ctx.practica, ctx.paso.adjunto);
+        var origen = i >= 0 ? 'el paso ' + (i + 1) + (ctx.practica.pasos[i].titulo ? ' («' + ctx.practica.pasos[i].titulo + '»)' : '') : 'un paso anterior';
+        partes.push(el('h3', null, 'Así se copiará'));
+        partes.push(el('p', { 'class': 'nota' }, 'Tu petición y, debajo, el texto anonimizado en ' + origen + '. No hace falta que lo pegues tú: va incluido.'));
+        partes.push(previa);
         partes.push(botonCopiar(function () { return TIPOS['texto-libre'].salida(ctx); }, 'Copiar tu petición con el texto'));
         partes.push(el('p', { 'class': 'pegar' }, TEXTO_PEGAR));
+        actualizarPrevia();
       }
       return el('section', { 'class': 'bloque' }, partes);
     },
