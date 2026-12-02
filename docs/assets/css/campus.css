@@ -558,3 +558,12 @@ a.boton-cabecera { text-decoration: none; }
 }
 /* Los nombres de archivo largos sin espacios se parten en vez de ensanchar la página */
 .recurso-titulo, .recurso-desc { overflow-wrap: anywhere; }
+
+/* Espacio entre el contenido y el pie. Con #principal gana a «.contenedor»,
+   que antes anulaba el relleno inferior y dejaba el pie pegado a los botones. */
+#principal:not(.herramienta) { padding-top: 1.5rem; padding-bottom: 3.5rem; }
+.pagina-legal { padding-bottom: 3.5rem; }
+/* En páginas cortas, el pie baja hasta el borde inferior de la ventana
+   en vez de dejar una franja clara debajo. */
+#campus { display: flex; flex-direction: column; min-height: 100vh; }
+#campus > main { flex: 1 0 auto; }
