@@ -1,0 +1,84 @@
+﻿Módulo 2 – Los límites de la IA (10 preguntas)
+==============================================
+
+Preguntas tipo test sobre el Módulo 2 del Manual del alumno. Debajo de cada pregunta tienes la respuesta correcta y su explicación.
+
+Pregunta 1. ¿Qué caracteriza al aprendizaje automático (machine learning)?
+   a) El sistema aprende a partir de ejemplos, en lugar de seguir reglas programadas una a una
+   b) El sistema solo funciona sin datos
+   c) El sistema siempre necesita un humano que responda por él
+   d) El sistema solo genera imágenes
+   Respuesta correcta: a) El sistema aprende a partir de ejemplos, en lugar de seguir reglas programadas una a una
+   Explicación: Un filtro antispam que mejora a medida que marcas correos como basura es un ejemplo clásico.
+
+Pregunta 2. ¿Qué diferencia a la IA generativa de otros sistemas de IA?
+   a) Que es más barata
+   b) Que solo funciona en ordenadores potentes
+   c) Que crea contenido nuevo: texto, imágenes, voz o vídeo
+   d) Que nunca comete errores
+   Respuesta correcta: c) Que crea contenido nuevo: texto, imágenes, voz o vídeo
+   Explicación: Los sistemas anteriores clasifican o predicen; los generativos crean contenido nuevo.
+
+Pregunta 3. Un lector automático de matrículas, ¿es un sistema de IA generativa?
+   a) Sí, porque crea matrículas nuevas
+   b) No: reconoce patrones, pero no crea contenido nuevo
+   c) Sí, porque usa una cámara
+   d) No, porque no es inteligencia artificial
+   Respuesta correcta: b) No: reconoce patrones, pero no crea contenido nuevo
+   Explicación: Los LPR son aprendizaje automático (y probablemente profundo), pero no generan nada: solo reconocen.
+
+Pregunta 4. Un sistema de videovigilancia marca como pelea lo que en realidad es un abrazo efusivo. ¿Qué tipo de error es?
+   a) Un falso negativo
+   b) Obsolescencia
+   c) Opacidad
+   d) Un falso positivo
+   Respuesta correcta: d) Un falso positivo
+   Explicación: Hay falso positivo cuando el sistema detecta algo que en realidad no es lo que cree.
+
+Pregunta 5. Un sistema funciona bien de media, pero nadie sabe explicar por qué dio una salida concreta en un caso. ¿Qué limitación es?
+   a) Opacidad
+   b) Sesgo
+   c) Falso positivo
+   d) Ejemplo adversarial
+   Respuesta correcta: a) Opacidad
+   Explicación: Muchos sistemas son opacos incluso para sus desarrolladores, y eso dificulta motivar una actuación apoyada en ellos.
+
+Pregunta 6. Una pegatina pequeña sobre una señal de stop hace que un sistema de visión la lea como un límite de velocidad. ¿Qué es?
+   a) Un sesgo
+   b) Una alucinación
+   c) Un ejemplo adversarial
+   d) Obsolescencia
+   Respuesta correcta: c) Un ejemplo adversarial
+   Explicación: Son entradas ligeramente modificadas a propósito para engañar al sistema.
+
+Pregunta 7. ¿Cuál de estos factores empeora el rendimiento de los sistemas de visión por computador?
+   a) Una cámara con buena resolución
+   b) La iluminación a contraluz, los ángulos laterales o unas gafas de sol
+   c) Una matrícula limpia vista de frente
+   d) Una imagen bien enfocada
+   Respuesta correcta: b) La iluminación a contraluz, los ángulos laterales o unas gafas de sol
+   Explicación: Iluminación, ángulos, oclusiones (gorra, gafas, suciedad) y calidad de la cámara degradan el resultado: no asumas ciegamente la precisión que anuncia el fabricante.
+
+Pregunta 8. Una IA te da una referencia bibliográfica con autor, año, revista y DOI perfectamente formateados. ¿Garantiza eso que exista?
+   a) Sí, si el formato es correcto
+   b) Sí, si la IA es de pago
+   c) Sí, si la respuesta es rápida
+   d) No: puede ser una referencia inventada con apariencia impecable
+   Respuesta correcta: d) No: puede ser una referencia inventada con apariencia impecable
+   Explicación: Las alucinaciones incluyen referencias fabricadas con formato perfecto. Hay que verificarlas siempre.
+
+Pregunta 9. Algunas herramientas responden buscando en internet o en tus documentos y citan de dónde sacan cada dato. ¿Eliminan eso las alucinaciones?
+   a) Sí, completamente
+   b) No: las reducen, pero el modelo puede citar mal o atribuir a una fuente lo que no dice
+   c) Sí, si la fuente es oficial
+   d) Solo las elimina en español
+   Respuesta correcta: b) No: las reducen, pero el modelo puede citar mal o atribuir a una fuente lo que no dice
+   Explicación: Trabajar sobre fuentes ayuda, pero la verificación sigue siendo obligatoria.
+
+Pregunta 10. En un atestado, ¿qué puede hacer la IA y qué corresponde siempre al agente?
+   a) La IA decide la culpabilidad y el agente firma
+   b) La IA redacta los hechos y el agente solo revisa la ortografía
+   c) La IA puede ordenar la forma y mejorar la redacción; los hechos, su valoración y la calificación son del agente
+   d) La IA y el agente responden a partes iguales
+   Respuesta correcta: c) La IA puede ordenar la forma y mejorar la redacción; los hechos, su valoración y la calificación son del agente
+   Explicación: Si no puedes explicar de dónde sale una frase, no la firmes.

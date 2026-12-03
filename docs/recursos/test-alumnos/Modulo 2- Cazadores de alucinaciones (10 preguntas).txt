@@ -1,0 +1,64 @@
+﻿Cazadores de alucinaciones (10 preguntas)
+=========================================
+
+Preguntas de verdadero o falso: ¿la resolución judicial descrita es real y dice lo que se afirma, o es una alucinación? Debajo de cada pregunta tienes la respuesta correcta y su explicación.
+
+Pregunta 1. La STS 116/2017, de 23 de febrero (rec. 1281/2016), de la Sala de lo Penal, admitió como prueba de cargo para condenar por delito fiscal unos datos bancarios que un empleado había robado a su banco. Consideró que la regla de exclusión de la prueba ilícita no se aplica a un particular que obtuvo los datos sin pensar en un proceso.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: a) Verdadero
+   Explicación: Verdadero. Es la «lista Falciani». Aunque parezca inadmisible, el Supremo la aceptó y el Tribunal Constitucional lo avaló después.
+
+Pregunta 2. La STS 115/2013, de 9 de mayo, de la Sala de lo Penal, declaró nula la prueba obtenida al consultar sin autorización judicial la agenda de contactos de un móvil. Razonó que la agenda forma parte del proceso comunicativo y está protegida por el secreto de las comunicaciones.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: b) Falso
+   Explicación: Falso. La 115/2013 es del Tribunal Constitucional, no del Supremo, y dijo lo contrario: la agenda solo afecta a la intimidad y la policía puede consultarla sin autorización judicial si está justificado y es proporcionado.
+
+Pregunta 3. La STS 754/2015, de 27 de noviembre (rec. 10333/2015, ponente Julián Sánchez Melgar), de la Sala de lo Penal, estableció que un pantallazo de WhatsApp carece de valor probatorio por sí solo. Para que el tribunal pueda valorarlo debe ir acompañado de un acta notarial o de una pericial informática.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: b) Falso
+   Explicación: Falso. Es una creencia muy extendida, pero el Supremo no exige siempre acta notarial ni pericial: pide cautela, y la pericial es necesaria cuando se impugna la autenticidad y hay dudas reales.
+
+Pregunta 4. La STS 300/2015, de 19 de mayo (rec. 2387/2014, ponente Manuel Marchena), de la Sala de lo Penal, confirmó una condena que se apoyaba en conversaciones de Tuenti aportadas como pantallazos. Lo hizo aunque la defensa había cuestionado su autenticidad y no se había practicado ninguna pericial informática.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: a) Verdadero
+   Explicación: Verdadero. Las dudas quedaron descartadas porque la víctima facilitó su contraseña y su interlocutor declaró en el juicio. La pericial es necesaria cuando la impugnación deja dudas reales, no siempre.
+
+Pregunta 5. La STS 850/2014, de 26 de noviembre, de la Sala de lo Penal, confirmó una condena en la que los padres de una menor fallecida habían extraído los SMS de su móvil, con ayuda de un tercero y sin autorización judicial. Esos mensajes sirvieron para identificar el teléfono del acusado.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: a) Verdadero
+   Explicación: Verdadero. Aunque los SMS se obtuvieron sin autorización judicial, el Supremo confirmó la condena. El teléfono del acusado se intervino después con autorización judicial.
+
+Pregunta 6. La STS 459/2019, de 14 de octubre, de la Sala de lo Penal, condenó por rebelión a los dirigentes del «procés». Consideró que la violencia registrada durante el 1 de octubre bastaba para cumplir el elemento de alzamiento violento del delito.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: b) Falso
+   Explicación: Falso. Los absolvió de rebelión porque esa violencia no fue instrumental ni estaba preordenada para lograr la independencia, y los condenó por sedición.
+
+Pregunta 7. La STS 131/2024, de 8 de febrero, de la Sala de lo Penal, recordó que la policía puede incautar ordenadores o teléfonos móviles sin autorización judicial. Solo necesita esa autorización para acceder después a su contenido.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: a) Verdadero
+   Explicación: Verdadero. Coger el móvil y entrar en él son dos injerencias distintas.
+
+Pregunta 8. La Sala de lo Penal del Tribunal Supremo, en un auto de 10 de febrero de 2026, multó con 420 euros a un abogado. Le sancionó por presentar un recurso con 48 citas de jurisprudencia inventadas por una herramienta de inteligencia artificial, por vulnerar la buena fe procesal.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: b) Falso
+   Explicación: Falso. La multa existió, pero la impuso el Tribunal Superior de Justicia de Canarias (Las Palmas), no el Supremo. Atribuir una resolución real a otro tribunal es una alucinación muy difícil de detectar.
+
+Pregunta 9. La STS 344/2019, de 4 de julio (rec. 396/2019, ponente Susana Polo), de la Sala de lo Penal, respetó los hechos probados de la Audiencia y del Tribunal Superior de Justicia de Navarra en el caso de «La Manada». Confirmó la calificación de abuso sexual con prevalimiento, porque el recurso de casación no permite revisar la valoración de la prueba.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: b) Falso
+   Explicación: Falso. El razonamiento suena técnico, pero el Supremo no revaloró la prueba: partiendo de los mismos hechos probados, cambió la calificación a agresión sexual continuada con intimidación y elevó las penas a quince años.
+
+Pregunta 10. La STS 1273/2009, de 17 de diciembre, de la Sala de lo Penal, mantuvo la nulidad del acceso policial sin autorización judicial a las llamadas y mensajes de un móvil. Aun así, permitió valorar como prueba que en la agenda de ese mismo teléfono figurara el número de otro implicado.
+   a) Verdadero
+   b) Falso
+   Respuesta correcta: a) Verdadero
+   Explicación: Verdadero. Parece incoherente, pero las llamadas y los mensajes afectan al secreto de las comunicaciones, mientras que la agenda solo afecta a la intimidad.

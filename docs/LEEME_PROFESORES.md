@@ -8,13 +8,17 @@ Esta guía explica cómo cambiar el campus **sin saber programar**. Casi todo se
 
 Cada módulo tiene dos apartados: **Temario** (el tema en Word y la presentación en PowerPoint) y **Prácticas**.
 
+Debajo de los módulos, en la portada, hay dos apartados más con el mismo aspecto: **Test Alumnos** (los test para descargar, en Word y en .txt) y **Otros datos de interés** (vacío, para lo que queráis añadir). Se explican en el apartado 8.
+
 ```
 docs/
 ├── index.html                       ← la web (no hace falta tocarla)
 ├── contenido/curso.js               ← TODOS los textos: módulos, temario y prácticas
 ├── recursos/
 │   ├── modulo-N/temario/            ← el tema (.docx) y la presentación (.pptx, sin notas)
-│   └── modulo-N/practicas/          ← las prácticas: cada una en su carpeta, con su HTML y sus archivos
+│   ├── modulo-N/practicas/          ← las prácticas: cada una en su carpeta, con su HTML y sus archivos
+│   ├── test-alumnos/                ← los test del alumno: cada uno en Word (.docx) y en texto (.txt)
+│   └── otros-datos-de-interes/      ← lo que añadáis a «Otros datos de interés»
 ├── legal.html                       ← aviso legal y política de privacidad
 ├── herramientas/cambiar-clave.html  ← para cambiar la contraseña
 ├── assets/                          ← diseño y funcionamiento (no hace falta tocarlo)
@@ -32,7 +36,7 @@ revisar_campus.py                    ← el programa que usa REVISAR_CAMPUS.bat
   python -m http.server 8000 --directory docs
   ```
   y abre http://localhost:8000
-- **Antes de publicar**, ejecuta la revisión automática (apartado 10).
+- **Antes de publicar**, ejecuta la revisión automática (apartado 11).
 
 Si después de editar `curso.js` la web muestra «No se ha podido cargar el contenido», hay un error de escritura: casi siempre falta una coma o sobran unas comillas en la última línea que cambiaste. `REVISAR_CAMPUS.bat` te dice en qué línea.
 
@@ -160,7 +164,34 @@ Copia un módulo entero (desde `{` hasta `},`) dentro de `modulos: [ … ]` y ca
 
 El módulo aparece en la portada, en el orden en que esté en la lista, con sus dos apartados. Un módulo sin `temario` ni `practicas` (como el Módulo 0) se muestra como una página de lectura.
 
-## 8. Avanzado: prácticas guiadas con el motor del campus
+## 8. Test Alumnos y Otros datos de interés
+
+Están en `curso.js`, en la lista `otrosApartados: [ … ]`, después de los módulos. Cada apartado tiene `grupos` (bloques con un título) y, dentro, `archivos` y `enlaces`.
+
+**Añadir un test.** Copia el Word en `docs/recursos/test-alumnos/` y, si quieres, su versión en texto (.txt, guardada en UTF-8). Después, en el grupo de su módulo, copia una línea de test y cambia los datos:
+
+```js
+{ titulo: "Nombre del test", descripcion: "10 preguntas tipo test.", formatos: [
+  { tipo: "docx", archivo: "recursos/test-alumnos/Nombre del archivo.docx", tamano: "7 KB" },
+  { tipo: "txt", archivo: "recursos/test-alumnos/Nombre del archivo.txt", tamano: "6 KB" }
+] },
+```
+
+`formatos` junta en una sola fila el mismo test en varios formatos: sale un botón «Descargar Word» y otro «Descargar texto». Si solo tienes el Word, deja solo su línea (y quita la coma del final). En el .txt no hay negrita: escribe la respuesta correcta en una línea, por ejemplo `Respuesta correcta: b) …`.
+
+**Añadir algo a «Otros datos de interés».** Copia el archivo en `docs/recursos/otros-datos-de-interes/`. En `curso.js`, dentro de ese apartado, hay un ejemplo con `//` al principio de cada línea: quita las `//` (todas las del ejemplo) y cambia los datos. Un archivo va como en el temario (`tipo`, `titulo`, `descripcion`, `archivo`, `tamano`) y un enlace a una página web así:
+
+```js
+enlaces: [
+  { texto: "Nombre de la página", url: "https://www.ejemplo.es" }
+]
+```
+
+Mientras el apartado no tenga nada, dice «Todavía no hay nada en este apartado» y su tarjeta de la portada, «Próximamente».
+
+**Añadir otro apartado.** Copia un apartado entero (desde `{` hasta `},`) dentro de `otrosApartados` y cambia su `id` (corto, sin espacios ni tildes), `etiqueta`, `titulo` y `resumen`. Sale en la portada, debajo de los módulos, en el orden de la lista.
+
+## 9. Avanzado: prácticas guiadas con el motor del campus
 
 Además de abrir tus HTML, el campus tiene su propio motor de prácticas guiadas paso a paso (ahora no lo usa ninguna práctica). Para usarlo, en lugar de `abrir` pon `pasos: [ … ]`. Cada paso tiene:
 
@@ -191,23 +222,23 @@ Además de abrir tus HTML, el campus tiene su propio motor de prácticas guiadas
 
 Al final de una práctica guiada aparece un resumen que el alumno puede enviar por correo (`correoProfesorado`) o copiar.
 
-## 9. Lo que nunca debes subir
+## 10. Lo que nunca debes subir
 
 El repositorio es **público**: cualquiera puede verlo y descargarlo, y lo que subes queda en el historial aunque lo borres después.
 
-- Soluciones de las prácticas, exámenes y tests con las respuestas, Kahoot.
+- Soluciones de las prácticas, el examen real del profesorado y Kahoot. (Los test de autoevaluación del alumno sí se publican, con sus respuestas, en «Test Alumnos».)
 - **Presentaciones con notas del ponente** (quítalas antes: apartado 5) y audios del profesorado.
 - Datos personales reales.
 - Las prácticas que son solo del profesor.
 
-## 10. Antes de publicar
+## 11. Antes de publicar
 
 1. En la carpeta principal del repositorio, haz **doble clic en `REVISAR_CAMPUS.bat`** (o, en una terminal, `python revisar_campus.py`). Comprueba comas olvidadas, archivos y prácticas que no existen, tamaños, presentaciones con notas del ponente, material del profesor, recursos de internet y nombres institucionales (en la propia web, error; en el material subido tal cual, aviso). Necesita Python; si no lo hay, el aviso lo dice y basta con probar a mano.
 2. Abre `docs/index.html` con doble clic y prueba lo que hayas cambiado.
 
 Tras publicar, GitHub Pages puede tardar unos minutos en mostrar los cambios. Si no los ves, recarga con Ctrl+F5.
 
-## 11. Cosas que conviene saber
+## 12. Cosas que conviene saber
 
 - **El avance de cada alumno se guarda en su navegador**, en cada práctica. Si cambia de ordenador o borra los datos del navegador, empieza de cero. En un ordenador compartido, que pulse «Reiniciar práctica» al terminar.
 - **El campus no se conecta a ninguna IA.** Los alumnos copian y pegan en su propia cuenta.

@@ -567,3 +567,8 @@ a.boton-cabecera { text-decoration: none; }
    en vez de dejar una franja clara debajo. */
 #campus { display: flex; flex-direction: column; min-height: 100vh; }
 #campus > main { flex: 1 0 auto; }
+
+/* Otros apartados de la portada (Test Alumnos, Otros datos de interés):
+   las mismas tarjetas que los módulos, con la franja superior en ámbar. */
+.tarjeta-apartado { border-top-color: var(--ambar-500); }
+.tarjeta-apartado:hover { border-top-color: var(--azul-800); }

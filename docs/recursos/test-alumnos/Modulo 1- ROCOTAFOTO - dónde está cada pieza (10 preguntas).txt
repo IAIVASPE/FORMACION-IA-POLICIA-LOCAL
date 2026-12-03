@@ -1,0 +1,84 @@
+﻿ROCOTAFOTO: ¿dónde está cada pieza? (10 preguntas)
+==================================================
+
+En cada prompt, localiza la frase que corresponde a la pieza que se pide: rol, contexto, tarea, formato o tono. Debajo de cada pregunta tienes la respuesta correcta y su explicación.
+
+Pregunta 1. ¿Dónde está el tono? «Actúa como agente de la Policía Local con experiencia en atestados de tráfico. Se ha producido un accidente leve entre dos vehículos en una rotonda, sin heridos. Revisa el borrador de atestado y señala qué datos faltan. Organiza la respuesta en tres apartados: hechos, diligencias y observaciones. Emplea un lenguaje técnico, impersonal y objetivo.»
+   a) Actúa como agente [...] atestados de tráfico
+   b) Emplea un lenguaje [...] impersonal y objetivo
+   c) Organiza la respuesta [...] y observaciones
+   d) Se ha producido [...] sin heridos
+   Respuesta correcta: b) Emplea un lenguaje [...] impersonal y objetivo
+   Explicación: Es el tono: fija el registro, el estilo y la formalidad. Es la frase «Emplea un lenguaje técnico, impersonal y objetivo.»
+
+Pregunta 2. ¿Dónde está el rol? «El próximo sábado se cortará la calle Mayor por obras de 8:00 a 14:00. Eres el responsable de comunicación de la Policía Local. Escríbelo en un máximo de cinco líneas, sin listas. Que suene cercano y fácil de entender para cualquier vecino. Redacta un aviso para publicar en las redes sociales del ayuntamiento.»
+   a) Redacta un aviso [...] del ayuntamiento
+   b) El próximo sábado [...] de 8:00 a 14:00
+   c) Eres el responsable [...] la Policía Local
+   d) Que suene cercano [...] cualquier vecino
+   Respuesta correcta: c) Eres el responsable [...] la Policía Local
+   Explicación: Es el rol: indica qué perfil o experiencia debe adoptar la IA. Es la frase «Eres el responsable de comunicación de la Policía Local.»
+
+Pregunta 3. ¿Dónde está el contexto? «Imagina que eres un instructor de la escuela de policía con veinte años de servicio. Prepara un caso práctico sobre una identificación en la vía pública. Lo usaré en una sesión con agentes de nueva incorporación que nunca han hecho una identificación. Hazlo didáctico y motivador, sin perder rigor. Divídelo en hechos, preguntas para el alumno y solución comentada.»
+   a) Divídelo en hechos [...] solución comentada
+   b) Hazlo didáctico y [...] perder rigor
+   c) Prepara un caso [...] la vía pública
+   d) Lo usaré en [...] hecho una identificación
+   Respuesta correcta: d) Lo usaré en [...] hecho una identificación
+   Explicación: Es el contexto: aporta la situación y los datos de fondo. Es la frase «Lo usaré en una sesión con agentes de nueva incorporación que nunca han hecho una identificación.»
+
+Pregunta 4. ¿Dónde está el formato? «Resume la comparecencia adjunta, ya tokenizada. Actúa como agente instructor de diligencias. Presenta el resumen en un máximo de diez viñetas, en orden cronológico. El denunciante relata un robo con fuerza en su vehículo durante la madrugada. Usa un registro neutro y sin adjetivos valorativos.»
+   a) Presenta el resumen [...] orden cronológico
+   b) Actúa como agente [...] de diligencias
+   c) El denunciante relata [...] durante la madrugada
+   d) Resume la comparecencia [...] ya tokenizada
+   Respuesta correcta: a) Presenta el resumen [...] orden cronológico
+   Explicación: Es el formato: indica cómo se estructura la respuesta y su extensión. Es la frase «Presenta el resumen en un máximo de diez viñetas, en orden cronológico.»
+
+Pregunta 5. ¿Dónde está la tarea? «Un grupo de vecinos de un centro de mayores ha sufrido estafas por teléfono con voces clonadas. Habla con calma y cercanía, sin asustar. Prepara una charla de prevención de veinte minutos. Ponte en el papel de un agente especialista en ciberestafas. Estructúrala en cinco consejos numerados y un cierre con un teléfono de ayuda.»
+   a) Prepara una charla [...] veinte minutos
+   b) Ponte en el [...] en ciberestafas
+   c) Estructúrala en cinco [...] teléfono de ayuda
+   d) Habla con calma [...] sin asustar
+   Respuesta correcta: a) Prepara una charla [...] veinte minutos
+   Explicación: Es la tarea: dice qué tiene que hacer la IA, con un verbo de acción. Es la frase «Prepara una charla de prevención de veinte minutos.»
+
+Pregunta 6. ¿Dónde está el tono? «Eres un jefe de servicio de la Policía Local. En verano se triplican las llamadas por ruidos en la zona de ocio nocturno. Redacta un informe que justifique reforzar la patrulla de noche. Que ocupe una página, con una tabla final de turnos propuestos. Utiliza un estilo formal e institucional, dirigido al concejal.»
+   a) En verano se [...] de ocio nocturno
+   b) Redacta un informe [...] patrulla de noche
+   c) Que ocupe una [...] turnos propuestos
+   d) Utiliza un estilo [...] dirigido al concejal
+   Respuesta correcta: d) Utiliza un estilo [...] dirigido al concejal
+   Explicación: Es el tono: fija el registro, el estilo y la formalidad. Es la frase «Utiliza un estilo formal e institucional, dirigido al concejal.»
+
+Pregunta 7. ¿Dónde está el rol? «Traduce al español la declaración adjunta. La declarante es una turista que ha denunciado el hurto de su mochila en el puerto. Actúa como intérprete con experiencia en dependencias policiales. Respeta un registro fiel y literal, sin suavizar expresiones. Pon el original y la traducción en dos columnas.»
+   a) Respeta un registro [...] sin suavizar expresiones
+   b) Actúa como intérprete [...] dependencias policiales
+   c) La declarante es [...] en el puerto
+   d) Pon el original [...] en dos columnas
+   Respuesta correcta: b) Actúa como intérprete [...] dependencias policiales
+   Explicación: Es el rol: indica qué perfil o experiencia debe adoptar la IA. Es la frase «Actúa como intérprete con experiencia en dependencias policiales.»
+
+Pregunta 8. ¿Dónde está el contexto? «Devuélvelo en una tabla con fecha, zona, tipo de hecho y número de casos. Asume el papel de analista criminal del ayuntamiento. Los datos son denuncias agregadas por barrio del último trimestre. Identifica en qué zonas y franjas horarias se concentran los robos. Sé prudente en las conclusiones y no estigmatices ningún barrio.»
+   a) Identifica en qué [...] los robos
+   b) Devuélvelo en una [...] número de casos
+   c) Los datos son [...] del último trimestre
+   d) Sé prudente en [...] ningún barrio
+   Respuesta correcta: c) Los datos son [...] del último trimestre
+   Explicación: Es el contexto: aporta la situación y los datos de fondo. Es la frase «Los datos son denuncias agregadas por barrio del último trimestre.»
+
+Pregunta 9. ¿Dónde está el formato? «Actúa como formador en protección de datos para policías. Explica qué es la tokenización y por qué es necesaria. Los alumnos son agentes sin conocimientos técnicos que van a usar Copilot en su trabajo. Hazlo en un párrafo y un ejemplo antes y después de tokenizar. Explícalo de forma sencilla y amena, como en una conversación.»
+   a) Hazlo en un [...] después de tokenizar
+   b) Los alumnos son [...] en su trabajo
+   c) Actúa como formador [...] para policías
+   d) Explícalo de forma [...] en una conversación
+   Respuesta correcta: a) Hazlo en un [...] después de tokenizar
+   Explicación: Es el formato: indica cómo se estructura la respuesta y su extensión. Es la frase «Hazlo en un párrafo y un ejemplo antes y después de tokenizar.»
+
+Pregunta 10. ¿Dónde está la tarea? «Se celebra un concierto con 15.000 asistentes y un único acceso peatonal. Escribe de manera directa y operativa, sin rodeos. Eres el mando responsable del dispositivo de seguridad. Elabora las instrucciones para los agentes del control de accesos. Enuméralas en una lista de ocho puntos como máximo.»
+   a) Eres el mando [...] dispositivo de seguridad
+   b) Elabora las instrucciones [...] control de accesos
+   c) Escribe de manera [...] sin rodeos
+   d) Se celebra un [...] acceso peatonal
+   Respuesta correcta: b) Elabora las instrucciones [...] control de accesos
+   Explicación: Es la tarea: dice qué tiene que hacer la IA, con un verbo de acción. Es la frase «Elabora las instrucciones para los agentes del control de accesos.»

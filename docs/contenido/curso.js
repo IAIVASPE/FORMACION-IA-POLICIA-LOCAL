@@ -21,7 +21,7 @@ window.CURSO = {
   /* ---------- Datos generales ---------- */
   titulo: "Campus de formación",
   subtitulo: "IA aplicada al trabajo de la Policía Local",
-  bienvenida: "Te damos la bienvenida al campus del curso. En cada módulo tienes el **temario** y las **prácticas**. Empieza por el **Módulo 0** y avanza a tu ritmo.",
+  bienvenida: "Te damos la bienvenida al campus del curso. En cada módulo tienes el **temario** y las **prácticas**. Empieza por el **Módulo 0** y avanza a tu ritmo. Debajo de los módulos tienes los **test** para repasar.",
 
   // Contraseña de acceso: aquí solo va su código (hash SHA-256), nunca la contraseña.
   // Para cambiarla, abre herramientas/cambiar-clave.html y sigue sus instrucciones.
@@ -271,6 +271,138 @@ window.CURSO = {
         { tipo: "pptx", titulo: "Presentación del Módulo 6", descripcion: "Las diapositivas del módulo, en PowerPoint.", archivo: "recursos/modulo-6/temario/Modulo_6_Datos_y_dia_a_dia_del_policia.pptx", tamano: "858 KB" }
       ],
       practicas: ["12", "13"]
+    }
+  ],
+
+  /* ---------- Otros apartados ----------
+     Salen en la portada debajo de los módulos, con el mismo aspecto, pero sin
+     número de módulo. Su dirección es #/apartado/ + su id.
+     Campos de cada apartado:
+       id        nombre corto sin espacios ni tildes ("test-alumnos")
+       etiqueta  texto pequeño de la tarjeta, encima del título
+       titulo    título
+       resumen   una o dos frases
+       texto     explicación al entrar (opcional)
+       unidad    cómo se cuentan en la tarjeta: "test" → «11 test» (opcional)
+       grupos    bloques con su título y su lista de archivos:
+                 { titulo, texto (opcional), archivos: [ ... ], enlaces: [ ... ] }
+     Cada archivo, con el mismo formato que el temario. Si el mismo documento
+     está en varios formatos, van juntos en «formatos»:
+       { titulo: "...", descripcion: "...", formatos: [
+           { tipo: "docx", archivo: "recursos/...docx", tamano: "7 KB" },
+           { tipo: "txt",  archivo: "recursos/...txt",  tamano: "6 KB" }
+       ] }
+     Cada enlace a una página web: { texto: "Nombre de la página", url: "https://..." }
+     Un apartado sin nada dentro muestra «Todavía no hay nada en este apartado». */
+  otrosApartados: [
+    {
+      id: "test-alumnos",
+      etiqueta: "Autoevaluación",
+      titulo: "Test Alumnos",
+      resumen: "Test de cada módulo y un simulacro final para repasar lo aprendido.",
+      texto: "Cada test lleva la **respuesta correcta** y, en la mayoría, una explicación. Para sacarle partido, intenta contestar antes de mirarla.\n\nEstán en **Word** y en **texto (.txt)**. En el Word la respuesta correcta va en negrita; en el .txt, en la línea «Respuesta correcta», debajo de las opciones. El .txt se abre en cualquier ordenador o móvil.",
+      unidad: "test",
+      grupos: [
+        {
+          titulo: "Módulo 1 · Hablar con la IA",
+          archivos: [
+            { titulo: "Hablar con la IA", descripcion: "10 preguntas tipo test.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Módulo 1 – Hablar con la IA (10 preguntas).docx", tamano: "7 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Módulo 1 – Hablar con la IA (10 preguntas).txt", tamano: "6 KB" }
+            ] },
+            { titulo: "ROCOTAFOTO: ¿dónde está cada pieza?", descripcion: "10 preguntas: localiza el rol, el contexto, la tarea, el formato o el tono de cada prompt.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Modulo 1- ROCOTAFOTO - dónde está cada pieza (10 preguntas).docx", tamano: "7 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Modulo 1- ROCOTAFOTO - dónde está cada pieza (10 preguntas).txt", tamano: "9 KB" }
+            ] }
+          ]
+        },
+        {
+          titulo: "Módulo 2 · Los límites de la IA",
+          archivos: [
+            { titulo: "Los límites de la IA", descripcion: "10 preguntas tipo test.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Módulo 2 – Los límites de la IA (10 preguntas).docx", tamano: "6 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Módulo 2 – Los límites de la IA (10 preguntas).txt", tamano: "5 KB" }
+            ] },
+            { titulo: "Artículos policiales: ¿texto literal o manipulado?", descripcion: "10 preguntas de verdadero o falso.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Modulo 2- Artículos policiales - texto literal o manipulado (10 preguntas).docx", tamano: "6 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Modulo 2- Artículos policiales - texto literal o manipulado (10 preguntas).txt", tamano: "5 KB" }
+            ] },
+            { titulo: "Cazadores de alucinaciones", descripcion: "10 preguntas de verdadero o falso: ¿la resolución judicial es real o es una alucinación?", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Modulo 2- Cazadores de alucinaciones (10 preguntas).docx", tamano: "7 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Modulo 2- Cazadores de alucinaciones (10 preguntas).txt", tamano: "6 KB" }
+            ] }
+          ]
+        },
+        {
+          titulo: "Módulo 3 · Marco jurídico y aplicaciones operativas",
+          archivos: [
+            { titulo: "Marco jurídico y aplicaciones operativas", descripcion: "10 preguntas tipo test.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Módulo 3 – Marco jurídico y aplicaciones operativas (10 preguntas).docx", tamano: "6 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Módulo 3 – Marco jurídico y aplicaciones operativas (10 preguntas).txt", tamano: "6 KB" }
+            ] },
+            { titulo: "Niveles de riesgo del Reglamento europeo de IA", descripcion: "20 preguntas: clasifica cada uso de la IA en su nivel de riesgo.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Modulo 3- Niveles de riesgo del Reglamento europeo de IA (20 preguntas).docx", tamano: "7 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Modulo 3- Niveles de riesgo del Reglamento europeo de IA (20 preguntas).txt", tamano: "10 KB" }
+            ] }
+          ]
+        },
+        {
+          titulo: "Módulo 4 · Delitos cometidos con IA",
+          archivos: [
+            { titulo: "Delitos cometidos con IA", descripcion: "10 preguntas tipo test.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Módulo 4 – Delitos cometidos con IA (10 preguntas).docx", tamano: "7 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Módulo 4 – Delitos cometidos con IA (10 preguntas).txt", tamano: "6 KB" }
+            ] }
+          ]
+        },
+        {
+          titulo: "Módulo 5 · La IA por dentro y su ecosistema",
+          archivos: [
+            { titulo: "La IA por dentro y su ecosistema", descripcion: "10 preguntas tipo test.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Módulo 5 – La IA por dentro y su ecosistema (10 preguntas).docx", tamano: "6 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Módulo 5 – La IA por dentro y su ecosistema (10 preguntas).txt", tamano: "5 KB" }
+            ] }
+          ]
+        },
+        {
+          titulo: "Módulo 6 · Datos y día a día del policía",
+          archivos: [
+            { titulo: "Datos y día a día del policía", descripcion: "10 preguntas tipo test.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/Módulo 6 – Datos y día a día del policía (10 preguntas).docx", tamano: "6 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/Módulo 6 – Datos y día a día del policía (10 preguntas).txt", tamano: "5 KB" }
+            ] }
+          ]
+        },
+        {
+          titulo: "Simulacro final",
+          texto: "Para el final del curso: 50 preguntas de todos los módulos.",
+          archivos: [
+            { titulo: "Simulacro: IA aplicada a la función policial", descripcion: "50 preguntas tipo test, ordenadas por módulos.", formatos: [
+              { tipo: "docx", archivo: "recursos/test-alumnos/EXAMEN Simulacro - IA aplicada a la función policial (50 preguntas).docx", tamano: "25 KB" },
+              { tipo: "txt", archivo: "recursos/test-alumnos/EXAMEN Simulacro - IA aplicada a la función policial (50 preguntas).txt", tamano: "21 KB" }
+            ] }
+          ]
+        }
+      ]
+    },
+
+    {
+      id: "otros-datos-de-interes",
+      etiqueta: "Información",
+      titulo: "Otros datos de interés",
+      resumen: "Documentos y enlaces útiles que el profesorado irá añadiendo.",
+      grupos: [
+        // Ejemplo (quita las dos barras // del principio de cada línea para usarlo):
+        // {
+        //   titulo: "Documentos",
+        //   archivos: [
+        //     { tipo: "pdf", titulo: "Nombre del documento", descripcion: "De qué trata.", archivo: "recursos/otros-datos-de-interes/documento.pdf", tamano: "120 KB" }
+        //   ],
+        //   enlaces: [
+        //     { texto: "Nombre de la página", url: "https://www.ejemplo.es" }
+        //   ]
+        // }
+      ]
     }
   ],
 

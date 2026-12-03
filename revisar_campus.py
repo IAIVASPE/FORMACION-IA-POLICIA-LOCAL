@@ -6,7 +6,8 @@ Comprueba la carpeta docs/ después de editar contenido/curso.js:
 
   1. Errores típicos al editar curso.js con el Bloc de notas
      (comas olvidadas, llaves o corchetes sin cerrar).
-  2. Que existe cada archivo enlazado («archivo: ...»).
+  2. Que existe cada archivo enlazado («archivo: ...»), también los de
+     «Test Alumnos» y «Otros datos de interés».
   3. Que el tamaño escrito en «tamano» se parece al real.
   4. Que cada práctica de un módulo existe, y al revés.
   5. Que no aparecen nombres institucionales (IVASPE, Generalitat…).
@@ -51,8 +52,9 @@ def leer(p):
 
 
 # ---------------------------------------------------------------- 1. Sintaxis
-def quitar_cadenas_y_comentarios(js):
-    """Cambia el contenido de cadenas y comentarios por espacios (conserva las líneas)."""
+def quitar_cadenas_y_comentarios(js, conservar_cadenas=False):
+    """Cambia el contenido de cadenas y comentarios por espacios (conserva las líneas).
+    Con conservar_cadenas=True solo quita los comentarios."""
     out, i, n = [], 0, len(js)
     while i < n:
         c = js[i]
@@ -73,10 +75,15 @@ def quitar_cadenas_y_comentarios(js):
                     break
                 j += 1
             if j >= n or js[j] != c:
-                linea = js.count("\n", 0, i) + 1
-                error(f"curso.js, línea {linea}: hay unas comillas sin cerrar.")
+                if not conservar_cadenas:
+                    linea = js.count("\n", 0, i) + 1
+                    error(f"curso.js, línea {linea}: hay unas comillas sin cerrar.")
                 j = min(j, n - 1)
-            out.append(c + re.sub(r"[^\n]", " ", js[i + 1:j]) + c); i = j + 1
+            if conservar_cadenas:
+                out.append(js[i:j + 1])
+            else:
+                out.append(c + re.sub(r"[^\n]", " ", js[i + 1:j]) + c)
+            i = j + 1
         else:
             out.append(c); i += 1
     return "".join(out)
@@ -123,8 +130,10 @@ def kb_escritos(tam):
 
 
 def revisar_contenido(js):
-    # Archivos enlazados (temario y materiales) y tamaños
-    for m in re.finditer(r'archivo:\s*"([^"]*)"(?:\s*,\s*tamano:\s*"([^"]*)")?', js):
+    # Archivos enlazados (temario, materiales, Test Alumnos, otros apartados) y tamaños.
+    # Los ejemplos escritos dentro de comentarios no cuentan.
+    js_sin_comentarios = quitar_cadenas_y_comentarios(js, conservar_cadenas=True)
+    for m in re.finditer(r'archivo:\s*"([^"]*)"(?:\s*,\s*tamano:\s*"([^"]*)")?', js_sin_comentarios):
         ruta, tam = m.group(1), m.group(2)
         linea = js.count("\n", 0, m.start()) + 1
         if not ruta or ruta.startswith(("http://", "https://")):
@@ -142,7 +151,7 @@ def revisar_contenido(js):
                 aviso(f"curso.js, línea {linea}: {ruta} pone «{tam}», pero ocupa {tamano_texto(real_kb)}.")
 
     # Prácticas en HTML que se abren desde el campus («abrir»)
-    for m in re.finditer(r'abrir:\s*"([^"]*)"', js):
+    for m in re.finditer(r'abrir:\s*"([^"]*)"', js_sin_comentarios):
         linea = js.count("\n", 0, m.start()) + 1
         if not (DOCS / m.group(1)).is_file():
             error(f"curso.js, línea {linea}: no existe la práctica docs/{m.group(1)}")
@@ -213,6 +222,8 @@ def revisar_carpeta():
         nombre = rel.lower()
         es_recurso = nombre.startswith("recursos/")
         for s in SOSPECHOSOS:
+            if s == "examen" and "simulacro" in nombre:
+                continue  # el simulacro de examen del alumno (Test Alumnos) sí se publica
             if es_recurso and s in nombre:
                 error(f"docs/{rel}: el nombre sugiere material del profesor («{s}»). Revísalo.")
                 break
@@ -233,15 +244,16 @@ def revisar_carpeta():
             subidos_con_marcas.append(f"{rel} ({', '.join(encontradas)})")
         elif encontradas:
             error(f"docs/{rel}: aparece «{encontradas[0]}» en la propia web.")
-    if subidos_con_marcas:
-        aviso(f"{len(subidos_con_marcas)} archivo(s) de docs/recursos llevan nombres institucionales "
-              "(material subido tal cual). Revísalos si no deben publicarse así:\n      · " + "\n      · ".join(subidos_con_marcas))
-        if p.suffix.lower() in (".html", ".css"):
+        # La propia web (no el material subido tal cual) no debe cargar nada de internet
+        if p.suffix.lower() in (".html", ".css") and not es_recurso:
             for m in re.finditer(r'(?:src|href)\s*=\s*["\'](https?:)?//|@import|url\(\s*["\']?https?:', leer(p), flags=re.I):
                 fragmento = leer(p)[m.start():m.start() + 80].split("\n")[0]
                 if re.match(r'href\s*=\s*["\']https?:', fragmento, flags=re.I) and p.suffix == ".html":
                     continue  # un enlace normal no carga nada
                 error(f"docs/{rel}: carga algo de internet: {fragmento}")
+    if subidos_con_marcas:
+        aviso(f"{len(subidos_con_marcas)} archivo(s) de docs/recursos llevan nombres institucionales "
+              "(material subido tal cual). Revísalos si no deben publicarse así:\n      · " + "\n      · ".join(subidos_con_marcas))
     for pagina in DOCS.rglob("*.html"):
         if 'name="robots" content="noindex' not in leer(pagina):
             error(f"docs/{pagina.relative_to(DOCS).as_posix()}: falta <meta name=\"robots\" content=\"noindex, nofollow\">.")

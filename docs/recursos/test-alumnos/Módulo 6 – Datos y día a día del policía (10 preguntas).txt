@@ -1,0 +1,84 @@
+﻿Módulo 6 – Datos y día a día del policía (10 preguntas)
+=======================================================
+
+Preguntas tipo test sobre el Módulo 6 del Manual del alumno. Debajo de cada pregunta tienes la respuesta correcta y su explicación.
+
+Pregunta 1. ¿Para qué sirve un mapa de calor en el día a día de la jefatura?
+   a) Para identificar a los sospechosos de un barrio
+   b) Para planificar las patrullas y desplegar recursos donde más se necesitan
+   c) Para medir la temperatura de la ciudad
+   d) Para sancionar automáticamente
+   Respuesta correcta: b) Para planificar las patrullas y desplegar recursos donde más se necesitan
+   Explicación: También sirve para preparar dispositivos de grandes eventos y para las memorias anuales.
+
+Pregunta 2. ¿Qué problema tiene un mapa de calor elaborado con datos de hace seis meses?
+   a) Ninguno
+   b) Que ocupa mucho espacio
+   c) Que puede estar desactualizado y mandar recursos a zonas que ya no son calientes
+   d) Que es ilegal
+   Respuesta correcta: c) Que puede estar desactualizado y mandar recursos a zonas que ya no son calientes
+   Explicación: Una de las buenas prácticas es actualizar los datos con regularidad.
+
+Pregunta 3. ¿Qué precaución hay que tener al comunicar públicamente un mapa de calor?
+   a) Ninguna, cuanto más llamativo mejor
+   b) Publicarlo solo en inglés
+   c) Incluir los nombres de los detenidos
+   d) Hacerlo con prudencia para no estigmatizar barrios
+   Respuesta correcta: d) Hacerlo con prudencia para no estigmatizar barrios
+   Explicación: Las representaciones visuales son poderosas y pueden simplificar en exceso realidades complejas.
+
+Pregunta 4. ¿Sustituye un mapa de calor a la experiencia del agente que patrulla cada día una zona?
+   a) No: los dos se complementan
+   b) Sí, completamente
+   c) Sí, si los datos son recientes
+   d) Solo de noche
+   Respuesta correcta: a) No: los dos se complementan
+   Explicación: Ninguno sustituye al otro: el mapa se combina con el conocimiento local.
+
+Pregunta 5. Al tokenizar un texto, ¿cómo deben ser los tokens que sustituyen a los datos reales?
+   a) Fáciles de adivinar, como las iniciales del nombre
+   b) Opacos, numerados y consistentes: el mismo dato siempre con el mismo token
+   c) Aleatorios en cada aparición
+   d) En otro idioma
+   Respuesta correcta: b) Opacos, numerados y consistentes: el mismo dato siempre con el mismo token
+   Explicación: Por ejemplo, {{NOMBRE_1}} y {{NOMBRE_2}}: no deben sugerir el dato original y deben repetirse igual.
+
+Pregunta 6. ¿Dónde se guarda la tabla de equivalencias entre cada token y su dato real?
+   a) Se envía a la IA junto con el texto
+   b) Se publica en la intranet
+   c) En tu equipo, nunca se envía a la IA
+   d) En un correo a un compañero
+   Respuesta correcta: c) En tu equipo, nunca se envía a la IA
+   Explicación: El borrador original y la tabla se quedan en local; a la IA solo va el texto tokenizado.
+
+Pregunta 7. ¿En qué caso no es necesario tokenizar?
+   a) Al resumir una comparecencia
+   b) Al revisar un atestado con denunciantes identificados
+   c) Al traducir una declaración con nombres
+   d) Al hacer una consulta general sobre normativa o redactar una plantilla sin datos personales
+   Respuesta correcta: d) Al hacer una consulta general sobre normativa o redactar una plantilla sin datos personales
+   Explicación: La tokenización es imprescindible siempre que el texto contenga datos personales de ciudadanos.
+
+Pregunta 8. Si detectas que una herramienta de IA produce efectos sistemáticamente distintos sobre un grupo social, ¿qué dice el decálogo deontológico?
+   a) Que lo ignores
+   b) Que debes alertar por los canales internos
+   c) Que la sigas usando sin más
+   d) Que la desinstales tú mismo
+   Respuesta correcta: b) Que debes alertar por los canales internos
+   Explicación: Es el principio de igualdad y no discriminación: el sesgo no se tolera.
+
+Pregunta 9. Según el decálogo deontológico, ¿qué haces si una herramienta de IA compromete la dignidad humana?
+   a) No utilizarla, aunque sea técnicamente posible y jurídicamente admisible
+   b) Usarla si ahorra tiempo
+   c) Usarla solo con los compañeros
+   d) Pedir permiso a la IA
+   Respuesta correcta: a) No utilizarla, aunque sea técnicamente posible y jurídicamente admisible
+   Explicación: La IA tiene sentido en la medida en que mejora el servicio al ciudadano y preserva la dignidad humana.
+
+Pregunta 10. Según el decálogo deontológico, ¿cómo debe verse la formación en IA?
+   a) Como algo opcional
+   b) Como un curso que se hace una sola vez
+   c) Como un deber profesional continuo, porque la tecnología evoluciona muy rápido
+   d) Como algo solo para informáticos
+   Respuesta correcta: c) Como un deber profesional continuo, porque la tecnología evoluciona muy rápido
+   Explicación: Lo que aprendes hoy puede necesitar actualización en seis meses.

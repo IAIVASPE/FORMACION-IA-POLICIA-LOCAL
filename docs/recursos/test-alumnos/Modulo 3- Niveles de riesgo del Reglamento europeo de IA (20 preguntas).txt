@@ -1,0 +1,164 @@
+﻿Niveles de riesgo del Reglamento europeo de IA (20 preguntas)
+=============================================================
+
+Clasifica cada uso de la IA en su nivel de riesgo según el Reglamento (UE) 2024/1689. Debajo de cada pregunta tienes la respuesta correcta y su explicación.
+
+Pregunta 1. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? En una investigación penal se usa IA para elaborar perfiles de los posibles sospechosos.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: b) Alto riesgo
+   Explicación: La elaboración de perfiles en investigaciones penales es un uso policial de alto riesgo.
+
+Pregunta 2. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? El teléfono de atención ciudadana tiene un asistente de voz con IA que conversa con quien llama.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: c) Riesgo limitado
+   Explicación: Es un sistema que interactúa con personas: es de riesgo limitado y debe dejar claro que es una IA.
+
+Pregunta 3. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Una empresa crea una base de datos de reconocimiento facial descargando de forma masiva fotos de redes sociales.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: a) Riesgo inaceptable (prohibido)
+   Explicación: El raspado masivo de imágenes faciales de internet o de cámaras para crear bases de datos está prohibido.
+
+Pregunta 4. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Una aplicación genera desnudos realistas de una persona identificable sin su consentimiento.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: a) Riesgo inaceptable (prohibido)
+   Explicación: El Ómnibus Digital añade esta práctica a las prohibidas, aplicable desde el 2 de diciembre de 2026.
+
+Pregunta 5. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Un sistema estima el riesgo de que una persona concreta llegue a ser víctima de un delito.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: b) Alto riesgo
+   Explicación: Evaluar el riesgo de que una persona sea víctima de una infracción penal es un uso policial de alto riesgo.
+
+Pregunta 6. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? En una investigación penal se usa un sistema de IA para evaluar la fiabilidad de las pruebas reunidas.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: b) Alto riesgo
+   Explicación: La evaluación de la fiabilidad de las pruebas en una investigación o enjuiciamiento es un uso policial de alto riesgo.
+
+Pregunta 7. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Un agente usa un traductor automático para entender un folleto turístico en otro idioma.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: d) Riesgo mínimo
+   Explicación: Una traducción de uso general sin efectos sobre derechos de las personas es de riesgo mínimo.
+
+Pregunta 8. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Un sistema puntúa a los vecinos según su comportamiento social y la puntuación se usa para conceder o denegar ayudas municipales.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: a) Riesgo inaceptable (prohibido)
+   Explicación: La puntuación social que da un trato desfavorable a las personas es una práctica prohibida.
+
+Pregunta 9. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Una plataforma de vídeo recomienda series a sus usuarios según lo que han visto antes.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: d) Riesgo mínimo
+   Explicación: Los recomendadores de contenidos de ocio son de riesgo mínimo.
+
+Pregunta 10. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? El ayuntamiento usa un filtro antispam con IA en el correo de la jefatura.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: d) Riesgo mínimo
+   Explicación: Los filtros antispam son de riesgo mínimo: no tienen obligaciones adicionales.
+
+Pregunta 11. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Tras un robo, se compara la imagen de las cámaras grabada días antes con una base de datos para identificar al autor.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: b) Alto riesgo
+   Explicación: La identificación biométrica remota diferida no está prohibida, pero es de alto riesgo y, en uso policial, exige autorización.
+
+Pregunta 12. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Los agentes usan el corrector ortográfico con IA de su procesador de textos al redactar informes.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: d) Riesgo mínimo
+   Explicación: Los correctores ortográficos son de riesgo mínimo.
+
+Pregunta 13. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Un sistema analiza el texto de las denuncias de robo para señalar cuáles podrían ser falsas.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: b) Alto riesgo
+   Explicación: Herramientas como VeriPol entran en los usos policiales de alto riesgo, con exigencias estrictas de revisión y transparencia.
+
+Pregunta 14. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Se propone usar un polígrafo con IA durante las entrevistas a sospechosos.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: b) Alto riesgo
+   Explicación: Los polígrafos y herramientas similares de uso policial son de alto riesgo.
+
+Pregunta 15. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Una aplicación aprovecha la edad de los menores para empujarlos a hacer apuestas que les perjudican.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: a) Riesgo inaceptable (prohibido)
+   Explicación: Explotar las vulnerabilidades por edad, discapacidad o situación socioeconómica para causar perjuicio es una práctica prohibida.
+
+Pregunta 16. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Durante las fiestas se instalan cámaras con reconocimiento facial en tiempo real en la plaza mayor para localizar a personas con orden de búsqueda, sin autorización judicial ni situación de urgencia.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: a) Riesgo inaceptable (prohibido)
+   Explicación: La identificación biométrica remota en tiempo real en espacios públicos con fines policiales está prohibida como regla general, y este uso no encaja en ninguna excepción.
+
+Pregunta 17. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? La web municipal incorpora un chatbot que responde a los ciudadanos dudas sobre cómo pagar una multa.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: c) Riesgo limitado
+   Explicación: Los chatbots son de riesgo limitado: el usuario debe saber que está hablando con una IA.
+
+Pregunta 18. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? En la sala de descanso de la jefatura hay una videoconsola con un videojuego que usa IA.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: d) Riesgo mínimo
+   Explicación: Los videojuegos con IA son de riesgo mínimo.
+
+Pregunta 19. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Una herramienta predice si una persona concreta cometerá un delito basándose únicamente en sus rasgos de personalidad.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: a) Riesgo inaceptable (prohibido)
+   Explicación: El perfilado predictivo individual basado solo en rasgos de personalidad está prohibido.
+
+Pregunta 20. ¿Qué nivel de riesgo tiene este uso de la IA según el Reglamento europeo? Una empresa comercializa una aplicación que genera vídeos realistas de personas a partir de texto, para uso creativo.
+   a) Riesgo inaceptable (prohibido)
+   b) Alto riesgo
+   c) Riesgo limitado
+   d) Riesgo mínimo
+   Respuesta correcta: c) Riesgo limitado
+   Explicación: Los sistemas que generan deepfakes son de riesgo limitado: el contenido debe ir etiquetado como generado por IA.

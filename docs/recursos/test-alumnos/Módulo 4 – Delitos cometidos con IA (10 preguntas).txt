@@ -1,0 +1,84 @@
+﻿Módulo 4 – Delitos cometidos con IA (10 preguntas)
+==================================================
+
+Preguntas tipo test sobre el Módulo 4 del Manual del alumno. Debajo de cada pregunta tienes la respuesta correcta y su explicación.
+
+Pregunta 1. Hoy, ¿qué hace falta para generar un deepfake?
+   a) Un laboratorio especializado
+   b) Conocimientos avanzados de programación
+   c) Basta una aplicación gratuita en un smartphone y unos minutos
+   d) Un permiso especial
+   Respuesta correcta: c) Basta una aplicación gratuita en un smartphone y unos minutos
+   Explicación: La tecnología se ha democratizado: lo que hace cinco años exigía conocimientos técnicos hoy se hace en minutos con apps gratuitas.
+
+Pregunta 2. En el caso de los desnudos falsos de un instituto de Almendralejo, ¿de dónde salían las imágenes originales?
+   a) De fotografías normales de los perfiles públicos de las víctimas en redes sociales
+   b) De cámaras ocultas en el instituto
+   c) De fotos íntimas robadas
+   d) De un banco de imágenes de pago
+   Respuesta correcta: a) De fotografías normales de los perfiles públicos de las víctimas en redes sociales
+   Explicación: La aplicación de IA «desnudaba» fotos normales mediante generación sintética. Aunque el contenido sea falso, el daño a las víctimas es real.
+
+Pregunta 3. ¿Qué caracteriza a un fraude romántico asistido por IA?
+   a) Llamadas del banco por un cargo sospechoso
+   b) Identidades ficticias en apps de citas, con rostros generados por IA que no existen
+   c) SMS sobre un paquete de Correos
+   d) Vídeos de famosos promocionando inversiones
+   Respuesta correcta: b) Identidades ficticias en apps de citas, con rostros generados por IA que no existen
+   Explicación: Los perfiles se construyen durante semanas o meses y terminan en peticiones de dinero repetidas.
+
+Pregunta 4. ¿Qué son los deepfakes de inversión?
+   a) Anuncios reales de bancos
+   b) Cursos de bolsa en vídeo
+   c) Vídeos de famosos reales, manipulados con IA, que avalan falsas plataformas de criptomonedas
+   d) Aplicaciones de ahorro
+   Respuesta correcta: c) Vídeos de famosos reales, manipulados con IA, que avalan falsas plataformas de criptomonedas
+   Explicación: El famoso nunca grabó el vídeo. Las víctimas pueden perder los ahorros de toda una vida.
+
+Pregunta 5. En 2019, un directivo transfirió 220.000 euros creyendo hablar por teléfono con su presidente, cuya voz se imitó con IA. ¿Qué enseña el caso?
+   a) Que el teléfono es siempre seguro
+   b) Que basta con reconocer el acento
+   c) Que solo afecta a empresas pequeñas
+   d) Que una orden urgente de dinero se verifica siempre por otro canal
+   Respuesta correcta: d) Que una orden urgente de dinero se verifica siempre por otro canal
+   Explicación: Es el primer caso conocido de fraude con voz sintética.
+
+Pregunta 6. ¿Qué medida útil pueden pactar las familias frente a falsos secuestros o emergencias con voz clonada?
+   a) Una palabra clave para confirmar la identidad
+   b) No contestar nunca al teléfono
+   c) Pagar siempre la mitad
+   d) Cambiar de número cada mes
+   Respuesta correcta: a) Una palabra clave para confirmar la identidad
+   Explicación: Ante una llamada así: colgar y llamar al familiar, o pedir la palabra clave pactada.
+
+Pregunta 7. Una imagen falsa, probablemente generada con IA, de una explosión junto al Pentágono provocó una caída de la bolsa durante unos minutos. ¿Qué enseña?
+   a) Que las imágenes en redes son siempre auténticas
+   b) Que ante una emergencia que circula en redes hay que contrastar con fuentes oficiales
+   c) Que la bolsa no se fía de la IA
+   d) Que solo los medios pueden usar IA
+   Respuesta correcta: b) Que ante una emergencia que circula en redes hay que contrastar con fuentes oficiales
+   Explicación: Una sola imagen falsa puede provocar alarma pública.
+
+Pregunta 8. ¿Cuál es un indicio clásico de que una imagen fija ha sido generada por IA?
+   a) Que tenga buena iluminación
+   b) Que sea en blanco y negro
+   c) Manos con dedos de más o un texto ilegible en el fondo
+   d) Que pese mucho
+   Respuesta correcta: c) Manos con dedos de más o un texto ilegible en el fondo
+   Explicación: También son clásicos los ojos asimétricos, los dientes irregulares o los patrones repetitivos que se rompen.
+
+Pregunta 9. ¿Qué indicio puede delatar un vídeo manipulado con IA?
+   a) Un parpadeo poco natural o una sincronización imperfecta entre labios y voz
+   b) Que el vídeo esté en alta resolución
+   c) Que dure más de un minuto
+   d) Que tenga subtítulos
+   Respuesta correcta: a) Un parpadeo poco natural o una sincronización imperfecta entre labios y voz
+   Explicación: También el morphing (deformaciones raras) cuando la cabeza gira o la expresión cambia de golpe.
+
+Pregunta 10. ¿Para qué sirve la búsqueda inversa de imágenes, por ejemplo con Google Imágenes o TinEye?
+   a) Para mejorar la calidad de la foto
+   b) Para borrar la imagen de internet
+   c) Para crear una imagen nueva
+   d) Para saber en qué otros sitios de internet aparece la imagen
+   Respuesta correcta: d) Para saber en qué otros sitios de internet aparece la imagen
+   Explicación: Si la imagen ya aparece asociada a otros casos o denuncias, es un indicio potente.

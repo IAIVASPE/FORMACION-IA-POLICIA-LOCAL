@@ -1,0 +1,84 @@
+﻿Módulo 3 – Marco jurídico y aplicaciones operativas (10 preguntas)
+==================================================================
+
+Preguntas tipo test sobre el Módulo 3 del Manual del alumno. Debajo de cada pregunta tienes la respuesta correcta y su explicación.
+
+Pregunta 1. ¿Qué tiene de especial el Reglamento europeo de inteligencia artificial?
+   a) Es la primera norma integral del mundo sobre inteligencia artificial
+   b) Solo se aplica en Francia
+   c) Solo regula los videojuegos
+   d) Es una recomendación sin efecto obligatorio
+   Respuesta correcta: a) Es la primera norma integral del mundo sobre inteligencia artificial
+   Explicación: Es de aplicación directa en todos los Estados miembros, sin necesidad de transposición nacional.
+
+Pregunta 2. Un ayuntamiento compra un sistema de IA a una empresa y lo usa en su policía local. Según el Reglamento europeo, ¿qué papel tiene el ayuntamiento?
+   a) Proveedor
+   b) Fabricante
+   c) Responsable del despliegue
+   d) Distribuidor
+   Respuesta correcta: c) Responsable del despliegue
+   Explicación: Lo habitual es que ayuntamientos y policías locales sean responsables del despliegue: quienes usan el sistema en su actividad profesional.
+
+Pregunta 3. Un sistema clasifica a los ciudadanos por su comportamiento social y les da peor trato por ello. ¿Qué dice el Reglamento europeo?
+   a) Que es de riesgo mínimo
+   b) Que está prohibido
+   c) Que solo requiere un cartel informativo
+   d) Que es obligatorio en las administraciones
+   Respuesta correcta: b) Que está prohibido
+   Explicación: La puntuación social es una de las prácticas prohibidas. El modelo chino de crédito social es el ejemplo de referencia.
+
+Pregunta 4. Una empresa crea una base de datos de reconocimiento facial descargando de forma masiva fotos de internet. ¿Cómo lo trata el Reglamento europeo?
+   a) Es una práctica prohibida
+   b) Es de riesgo limitado
+   c) Es de riesgo mínimo
+   d) Está permitido si las fotos son públicas
+   Respuesta correcta: a) Es una práctica prohibida
+   Explicación: El raspado masivo de imágenes para crear o ampliar bases de datos faciales está prohibido.
+
+Pregunta 5. ¿Qué es jurídicamente más delicado en reconocimiento facial?
+   a) Comprobar si una cara coincide con la del DNI de esa misma persona
+   b) Hacer una foto de carné
+   c) Identificar a alguien comparando su cara con una base de datos de muchas personas
+   d) Usar el desbloqueo facial del móvil
+   Respuesta correcta: c) Identificar a alguien comparando su cara con una base de datos de muchas personas
+   Explicación: La verificación es uno a uno; la identificación, uno a muchos, mucho más delicada y prohibida en tiempo real en espacios públicos.
+
+Pregunta 6. El sistema de videovigilancia inteligente te alerta de una pelea en el paseo marítimo. ¿Qué debes hacer?
+   a) Consignar en el atestado «pelea detectada por IA» como hecho acreditado
+   b) Ignorar la alerta
+   c) Pedir a la IA que identifique a los implicados
+   d) Acudir a verificar: la alerta es un aviso, no una prueba
+   Respuesta correcta: d) Acudir a verificar: la alerta es un aviso, no una prueba
+   Explicación: La alerta del sistema es un aviso para que verifiques algo, no una prueba ni una calificación automática.
+
+Pregunta 7. Según el Reglamento europeo, ¿qué obligación tienen los deepfakes y el contenido generado por IA?
+   a) Deben estar etiquetados como contenido generado o manipulado por IA
+   b) Están todos prohibidos
+   c) Ninguna
+   d) Solo pueden publicarse de noche
+   Respuesta correcta: a) Deben estar etiquetados como contenido generado o manipulado por IA
+   Explicación: Es una obligación de transparencia de los sistemas de riesgo limitado.
+
+Pregunta 8. ¿En qué se diferencian la AEPD y la AESIA?
+   a) Son la misma agencia con dos nombres
+   b) La AESIA supervisa la inteligencia artificial y la AEPD la protección de datos personales
+   c) La AEPD supervisa el tráfico y la AESIA la seguridad ciudadana
+   d) Las dos solo actúan en Cataluña
+   Respuesta correcta: b) La AESIA supervisa la inteligencia artificial y la AEPD la protección de datos personales
+   Explicación: Operan en paralelo, y muchas actuaciones concretas estarán sometidas a ambas.
+
+Pregunta 9. ¿Cómo calcula la velocidad un radar de tramo?
+   a) Con un agente que cronometra a mano
+   b) Por el ruido del motor
+   c) Con la velocidad media entre dos puntos, apoyándose en la lectura automática de matrículas
+   d) Por la fotografía del conductor
+   Respuesta correcta: c) Con la velocidad media entre dos puntos, apoyándose en la lectura automática de matrículas
+   Explicación: Los radares de tramo usan sistemas de reconocimiento de matrículas con IA para calcular la velocidad media.
+
+Pregunta 10. ¿Cuál de estas conductas puede detectar la visión artificial en el tráfico, según el manual?
+   a) El estado de ánimo del conductor
+   b) La ideología del conductor
+   c) Si el conductor tiene antecedentes
+   d) El uso del móvil al volante o la falta de cinturón de seguridad
+   Respuesta correcta: d) El uso del móvil al volante o la falta de cinturón de seguridad
+   Explicación: La detección automatizada se extiende al móvil, el cinturón, la distancia de seguridad y la invasión de carriles.

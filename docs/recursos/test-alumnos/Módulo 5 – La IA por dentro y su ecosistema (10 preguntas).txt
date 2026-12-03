@@ -1,0 +1,84 @@
+﻿Módulo 5 – La IA por dentro y su ecosistema (10 preguntas)
+==========================================================
+
+Preguntas tipo test sobre el Módulo 5 del Manual del alumno. Debajo de cada pregunta tienes la respuesta correcta y su explicación.
+
+Pregunta 1. Al usar un modelo por pago por uso, ¿qué tokens son más caros?
+   a) Los de entrada
+   b) Los de salida, los que escribe el modelo
+   c) Cuestan exactamente lo mismo
+   d) Solo se pagan los de los documentos adjuntos
+   Respuesta correcta: b) Los de salida, los que escribe el modelo
+   Explicación: Los de salida son más caros porque el modelo tiene que generarlos uno a uno.
+
+Pregunta 2. ¿Por qué una conversación muy larga, con muchos documentos, agota antes tu límite de uso?
+   a) Porque el modelo se cansa
+   b) Porque se pierde la conexión
+   c) Porque en cada mensaje el modelo vuelve a procesar todo el historial
+   d) Porque los documentos se borran
+   Respuesta correcta: c) Porque en cada mensaje el modelo vuelve a procesar todo el historial
+   Explicación: Varias conversaciones cortas consumen menos que una muy larga con muchos adjuntos.
+
+Pregunta 3. ¿Dónde funciona Microsoft 365 Copilot con la licencia de pago?
+   a) Solo en una página web aparte
+   b) Dentro de Word, Excel, PowerPoint, Outlook y Teams, apoyándose en tu correo, tus documentos y tus reuniones
+   c) Solo en el móvil
+   d) Solo en las videoconsolas
+   Respuesta correcta: b) Dentro de Word, Excel, PowerPoint, Outlook y Teams, apoyándose en tu correo, tus documentos y tus reuniones
+   Explicación: Para ello usa Microsoft Graph, el sistema que conecta toda la información de Microsoft 365, y respeta tus permisos.
+
+Pregunta 4. ¿Qué es un agente en Microsoft 365 Copilot?
+   a) Un asistente especializado en una tarea concreta
+   b) Un técnico de Microsoft que te llama
+   c) Un virus informático
+   d) Un policía que supervisa la IA
+   Respuesta correcta: a) Un asistente especializado en una tarea concreta
+   Explicación: Hay agentes ya preparados (uno investiga un tema con tus documentos y la web, otro analiza hojas de cálculo) y puedes crear los tuyos.
+
+Pregunta 5. En Microsoft 365 Copilot, ¿quién activa los conectores con sistemas que no son de Microsoft, como un gestor de expedientes?
+   a) Cualquier usuario
+   b) El ciudadano
+   c) El propio Copilot de forma automática
+   d) El administrador
+   Respuesta correcta: d) El administrador
+   Explicación: Los conectores llevan a Copilot información de otros sistemas, y los activa el administrador, no el usuario.
+
+Pregunta 6. ¿Para qué sirven los cuadernos de Copilot?
+   a) Para tomar apuntes a mano
+   b) Para jugar
+   c) Para reunir en un mismo espacio los documentos, correos, reuniones y notas de un asunto
+   d) Para borrar el historial
+   Respuesta correcta: c) Para reunir en un mismo espacio los documentos, correos, reuniones y notas de un asunto
+   Explicación: Copilot responde basándose en el contenido del cuaderno; por ejemplo, la documentación de un operativo.
+
+Pregunta 7. Un asistente de IA con acceso a tu correo envía un mensaje que nadie ha revisado. ¿Cómo se previene?
+   a) Dándole más permisos
+   b) Dándole solo los permisos imprescindibles y revisando cada acción antes de confirmarla
+   c) Apagando el ordenador por la noche
+   d) Usando una cuenta personal
+   Respuesta correcta: b) Dándole solo los permisos imprescindibles y revisando cada acción antes de confirmarla
+   Explicación: Es la agencia excesiva: la IA puede actuar con más permisos de los necesarios. Si basta con leer, que no pueda enviar, borrar ni modificar.
+
+Pregunta 8. ¿Qué es la cuantización de un modelo de IA local?
+   a) Contar cuántos usuarios tiene
+   b) Reducir la precisión de sus números para que ocupe mucha menos memoria
+   c) Traducirlo a otro idioma
+   d) Conectarlo a internet
+   Respuesta correcta: b) Reducir la precisión de sus números para que ocupe mucha menos memoria
+   Explicación: Así un modelo grande cabe en un equipo modesto, a cambio de una pérdida de calidad que suele ser pequeña.
+
+Pregunta 9. En Microsoft 365 Copilot, ¿puede el usuario cambiar la temperatura del modelo?
+   a) Sí, desde el menú principal
+   b) Sí, pero solo los lunes
+   c) Sí, escribiendo un número en el chat
+   d) No: la fija el proveedor; el estilo se controla con el prompt
+   Respuesta correcta: d) No: la fija el proveedor; el estilo se controla con el prompt
+   Explicación: La temperatura solo se ajusta por API, en entornos de desarrollo o en herramientas de IA local.
+
+Pregunta 10. ¿Por qué no debes valorar con el pulgar arriba o abajo una respuesta de Copilot que contenga datos reales?
+   a) Porque se borra la conversación
+   b) Porque el comentario puede incluir el texto de la conversación
+   c) Porque bloquea la cuenta
+   d) Porque cuesta dinero
+   Respuesta correcta: b) Porque el comentario puede incluir el texto de la conversación
+   Explicación: Al valorar una respuesta puedes estar enviando también su contenido.

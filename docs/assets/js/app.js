@@ -194,7 +194,40 @@
   // Tipos que el navegador sabe mostrar: llevan «Abrir». El resto (Word, PowerPoint, CSV) solo «Descargar».
   var SE_ABREN = { pdf: 1, txt: 1, enlace: 1, html: 1 };
 
+  // Nombre de cada formato en los botones y en la línea de detalles
+  var NOMBRE_FORMATO = { docx: 'Word', pptx: 'PowerPoint', pdf: 'PDF', txt: 'Texto', csv: 'CSV' };
+
+  // Un mismo documento en varios formatos (por ejemplo, Word y .txt): una fila con un botón por formato
+  function itemVariosFormatos(r) {
+    var formatos = r.formatos;
+    var tipo0 = String(formatos[0].tipo || 'doc').toLowerCase();
+    var icono = el('img', {
+      src: 'assets/img/recurso-' + (ICONOS[tipo0] ? tipo0 : 'doc') + '.svg',
+      alt: '', 'class': 'recurso-icono', width: '40', height: '48'
+    });
+    var meta = formatos.map(function (f) {
+      var t = String(f.tipo || '').toLowerCase();
+      return (NOMBRE_FORMATO[t] || t.toUpperCase()) + (f.tamano ? ' · ' + f.tamano : '');
+    }).join('   |   ');
+    var info = el('div', { 'class': 'recurso-info' }, [
+      el('span', { 'class': 'recurso-titulo' }, r.titulo),
+      r.descripcion ? el('span', { 'class': 'recurso-desc' }, r.descripcion) : null,
+      el('span', { 'class': 'recurso-meta' }, meta)
+    ]);
+    var acciones = formatos.filter(function (f) { return f.archivo && !f.pendiente; }).map(function (f) {
+      var t = String(f.tipo || '').toLowerCase();
+      var nombre = NOMBRE_FORMATO[t] || t.toUpperCase();
+      return el('a', { 'class': 'boton boton-secundario', href: f.archivo, download: '' },
+        ['Descargar ' + (t === 'txt' ? 'texto' : nombre), soloLector(' · ' + r.titulo + (t === 'txt' ? ' (archivo .txt)' : ''))]);
+    });
+    if (!acciones.length) {
+      return el('li', { 'class': 'recurso recurso-pendiente' }, [icono, info, el('span', { 'class': 'etiqueta' }, 'Próximamente')]);
+    }
+    return el('li', { 'class': 'recurso' }, [icono, info, el('div', { 'class': 'recurso-acciones' }, acciones)]);
+  }
+
   function itemRecurso(r) {
+    if (r.formatos && r.formatos.length) return itemVariosFormatos(r);
     var tipo = String(r.tipo || 'doc').toLowerCase();
     var icono = el('img', {
       src: 'assets/img/recurso-' + (ICONOS[tipo] ? tipo : 'doc') + '.svg',
@@ -260,6 +293,7 @@
         ])
       ]));
     }));
+    var extras = C.otrosApartados || [];
     return [
       el('section', { 'class': 'portada' }, [
         el('h1', { tabindex: '-1' }, C.titulo),
@@ -268,8 +302,70 @@
       ]),
       C.avisoDatos ? aviso(C.avisoDatos, 'importante') : null,
       el('h2', { 'class': 'titulo-rejilla' }, 'Módulos del curso'),
-      rejilla
+      rejilla,
+      extras.length ? el('h2', { 'class': 'titulo-rejilla' }, 'Más material') : null,
+      extras.length ? el('ul', { 'class': 'rejilla-modulos rejilla-apartados' }, extras.map(function (a) {
+        return el('li', null, el('a', { 'class': 'tarjeta-modulo tarjeta-apartado', href: '#/apartado/' + encodeURIComponent(a.id) }, [
+          el('span', { 'class': 'modulo-numero' }, a.etiqueta || ''),
+          el('span', { 'class': 'modulo-titulo' }, a.titulo),
+          el('span', { 'class': 'modulo-practicas' }, resumenApartado(a))
+        ]));
+      })) : null
     ];
+  }
+
+  /* ---------- Otros apartados (Test Alumnos, Otros datos de interés…) ---------- */
+  function buscarApartado(id) {
+    var lista = C.otrosApartados || [];
+    for (var i = 0; i < lista.length; i++) if (String(lista[i].id) === String(id)) return lista[i];
+    return null;
+  }
+
+  function gruposConContenido(a) {
+    return (a.grupos || []).filter(function (g) {
+      return g && ((g.archivos || []).length || (g.enlaces || []).length || g.texto);
+    });
+  }
+
+  // «11 test», «3 recursos» o «Próximamente»
+  function resumenApartado(a) {
+    var n = 0;
+    gruposConContenido(a).forEach(function (g) { n += (g.archivos || []).length + (g.enlaces || []).length; });
+    if (!n) return 'Próximamente';
+    var unidad = a.unidad || 'recurso';
+    var plural = n === 1 || !/[aeiouáéíóú]$/i.test(unidad) ? unidad : unidad + 's';
+    return n + ' ' + plural;
+  }
+
+  function pintarOtroApartado(id) {
+    var a = buscarApartado(id);
+    if (!a) return pintarNoEncontrado();
+    document.title = a.titulo + ' · ' + C.titulo;
+    var grupos = gruposConContenido(a);
+    var salida = [
+      migas([{ texto: 'Inicio', href: '#/' }, { texto: a.titulo }]),
+      el('header', { 'class': 'cabecera-pagina' }, [
+        a.etiqueta ? el('p', { 'class': 'antetitulo' }, a.etiqueta) : null,
+        el('h1', { tabindex: '-1' }, a.titulo),
+        parrafos(a.resumen, 'entradilla')
+      ])
+    ];
+    if (a.texto) salida.push(aviso(a.texto, 'info'));
+    if (!grupos.length) {
+      salida.push(aviso('Todavía no hay nada en este apartado. El profesorado irá añadiendo aquí información útil.', 'info'));
+    }
+    grupos.forEach(function (g) {
+      salida.push(seccion(g.titulo || a.titulo, [
+        parrafos(g.texto),
+        (g.archivos || []).length ? el('ul', { 'class': 'lista-recursos' }, g.archivos.map(itemRecurso)) : null,
+        (g.enlaces || []).length ? listaEnlaces(g.enlaces) : null
+      ]));
+    });
+    if (grupos.some(function (g) { return (g.archivos || []).some(function (r) { return /^(docx|pptx)$/i.test(r.tipo || (r.formatos && r.formatos[0] && r.formatos[0].tipo) || ''); }); })) {
+      salida.push(el('p', { 'class': 'nota' }, 'Si tu ordenador no tiene Word, descarga el texto (.txt) o abre el Word en el móvil.'));
+    }
+    salida.push(navegacionModulos('#/apartado/' + encodeURIComponent(a.id)));
+    return salida;
   }
 
   function pintarSeccionPropia(s) {
@@ -343,13 +439,24 @@
     return el('div', { 'class': 'bloque bloque-leido' }, boton);
   }
 
-  function navegacionModulos(indice) {
-    var anterior = C.modulos[indice - 1];
-    var siguiente = C.modulos[indice + 1];
-    return el('nav', { 'class': 'nav-modulos', 'aria-label': 'Otros módulos' }, [
-      anterior ? el('a', { 'class': 'boton boton-secundario', href: '#/modulo/' + encodeURIComponent(anterior.id) }, '← Módulo ' + anterior.id) : el('span'),
+  // Orden de «anterior / siguiente»: los módulos y, detrás, los otros apartados
+  function recorrido() {
+    return C.modulos.map(function (m) {
+      return { href: '#/modulo/' + encodeURIComponent(m.id), texto: 'Módulo ' + m.id };
+    }).concat((C.otrosApartados || []).map(function (a) {
+      return { href: '#/apartado/' + encodeURIComponent(a.id), texto: a.titulo };
+    }));
+  }
+
+  function navegacionModulos(hrefActual) {
+    var lista = recorrido(), i = -1;
+    lista.forEach(function (x, k) { if (x.href === hrefActual) i = k; });
+    var anterior = i > 0 ? lista[i - 1] : null;
+    var siguiente = i >= 0 ? lista[i + 1] : null;
+    return el('nav', { 'class': 'nav-modulos', 'aria-label': 'Anterior y siguiente' }, [
+      anterior ? el('a', { 'class': 'boton boton-secundario', href: anterior.href }, '← ' + anterior.texto) : el('span'),
       el('a', { 'class': 'boton boton-secundario', href: '#/' }, 'Inicio'),
-      siguiente ? el('a', { 'class': 'boton boton-secundario', href: '#/modulo/' + encodeURIComponent(siguiente.id) }, 'Módulo ' + siguiente.id + ' →') : el('span')
+      siguiente ? el('a', { 'class': 'boton boton-secundario', href: siguiente.href }, siguiente.texto + ' →') : el('span')
     ]);
   }
 
@@ -438,7 +545,7 @@
       if (apartado === 'practicas') salida = salida.concat(pintarApartadoPracticas(m));
     }
 
-    salida.push(navegacionModulos(C.modulos.indexOf(m)));
+    salida.push(navegacionModulos('#/modulo/' + encodeURIComponent(m.id)));
     return salida;
   }
 
@@ -543,6 +650,7 @@
       if (!r.length) contenido = pintarPortada();
       else if (r[0] === 'modulo' && r[1] !== undefined) contenido = pintarModulo(r[1], r[2]);
       else if (r[0] === 'practica' && r[1] !== undefined) contenido = pintarPractica(r[1], r.slice(2));
+      else if (r[0] === 'apartado' && r[1] !== undefined && r.length === 2) contenido = pintarOtroApartado(r[1]);
       else contenido = pintarNoEncontrado();
     } catch (e) {
       if (window.console) console.error(e);
